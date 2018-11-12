@@ -1,6 +1,6 @@
 Hyrax translates user interface strings into multiple languages, and we don't expect developers to manually translate all internationalization (i18n) strings in their pull requests. (English alone suffices.) To ensure we do not create gaps in Hyrax's translations over time, we use the `i18n-tasks` gem (using the [Google Translate API](https://cloud.google.com/translate/)) to create new translations and to add missing translations at release time.
 
-# As policy, Hyrax translations are reviewed by a proficient speaker of the language in question. This review can be conducted as part of the PR for the translation or in the issue for the translation.
+## As policy, Hyrax translations are reviewed by a proficient speaker of the language in question. This review can be conducted as part of the PR for the translation or in the issue for the translation.
 
 # Setup
 

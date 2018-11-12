@@ -1,5 +1,7 @@
 Hyrax translates user interface strings into multiple languages, and we don't expect developers to manually translate all internationalization (i18n) strings in their pull requests. (English alone suffices.) To ensure we do not create gaps in Hyrax's translations over time, we use the `i18n-tasks` gem (using the [Google Translate API](https://cloud.google.com/translate/)) to create new translations and to add missing translations at release time.
 
+# As policy, Hyrax translations are reviewed by a proficient speaker of the language in question. This review can be conducted as part of the PR for the translation or in the issue for the translation.
+
 # Setup
 
 Here are the steps to get up and running with `i18n-tasks`:
@@ -35,5 +37,6 @@ You will need to hand-create this file.
 1. Copy `lib/generators/hyrax/work/templates/locale.en.yml.erb` to a new file at `lib/generators/hyrax/work/templates/locale.ar.yml.erb`.
 2. You only need to translate one word in this new file, the word "works" (as in "works of art", not the present tense conjugation of the verb "to work"). To get the translated value of the word "works", grab the existing translation from `config/locales/hyrax.ar.yml` at the path of `ar.hyrax.admin.sidebar.works`. (Or enter the translation, if you speak the language fluently!) In this case, the translation we have is أعمال.
 3. Replace the string at `ar.hyrax.select_type.<%= file_name %>.description` from `description: "<%= human_name %> works"` to `description: "<%= human_name %> أعمال"`.
+4. As policy, Hyrax translations are reviewed by a proficient speaker of the language in question. This review can be conducted as part of the PR for the translation or in the issue for the translation.
 
 Finally... add, commit, and push your changes, and *Bob ist Dein Onkel*.

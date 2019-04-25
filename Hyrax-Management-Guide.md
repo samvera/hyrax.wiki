@@ -211,6 +211,37 @@ You should also comment out all remaining `config.iiif_*` lines to return the ap
 
 Hyrax provides IIIF manifests for all works by default, even when `config.iiif_image_server` is set to `false`. Note that these may not be very useful until backed by an image server.
 
+## Image viewer 
+
+Hyrax uses Universal Viewer to display images where an image server has been configured.
+
+The following guidance on Universal Viewer refers to Hyrax version 3 and above.
+
+In order to display the Universal Viewer, Hyrax requires the Unviersal Viewer javascript library. Hyrax expects to find the library at `{application_url}/uv/universalviewer` (customarily in public/uv/universalviewer).
+
+### Installing with YARN
+
+The `package.json` file located in the application root directory is configured to install universalviewer version 3 into public/uv/universalviewer. The following command will install universalviewer:
+
+```
+yarn run install-uv
+```
+
+### Using a different Universal Viewer location
+
+Hyrax uses an <iframe> to display Universal Viewer. The frame displays the default html page located at `public/uv.html`. 
+
+There are two ways to use a different location for Universal Viewer:
+
+1) Change the specified paths in `public/uv.html` file.
+2) Override the `#universal_viewer_url_base` method in `app/helpers/hyrax/iiif_helper.rb` to point to a different viewer html location
+
+### Universal Viewer Config
+
+It is easy to configure Universal Viewer, for example to default the table of contents to be closed or to remove the download options. Hyrax provides a default (empty) configuration file at `public\uv_config.json`. Customise this file to change the Universal Viewer behavior. 
+
+To use a different file altogether, override the `#universal_viewer_config_url` method in `app/helpers/hyrax/iiif_helper.rb`.
+
 ## Temp Directories
 
 Cleaning up Temporary Directories and Files

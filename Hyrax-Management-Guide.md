@@ -12,7 +12,7 @@ The Hyrax Management Guide provides tips for how to manage, customize, and enhan
   * [Fixity checking](#fixity-checking)
   * [Virus checking](#virus-checking)
   * [Image server](#image-server)
-  * [Image viewer]{#image-viewer}
+  * [Image viewer](#image-viewer)
   * [Temp directories](#temp-directories)
 * [Translations](#translations)
 * [Workflows](#workflows)

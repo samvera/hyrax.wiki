@@ -3,6 +3,7 @@ The Hyrax Development Guide is for people who want to modify Hyrax itself. See t
 * [Grab an issue](#grab-an-issue)
 * [Setup development environment](#setup-development-environment)
   * [Development prerequisites](#development-prerequisites)
+    * [Supported Solr Releases](#supported-solr-releases)
   * [Generate test app](#generate-test-app)
   * [Work with test app in the browser](#work-with-test-app-in-the-browser)
   * [Cleaning up](#cleaning-up)
@@ -37,6 +38,21 @@ First off, you need to have Hyrax installed (obviously):
   * In Hyrax 1.x: [PhantomJS](http://phantomjs.org/).
   * In Hyrax >= 2.0.0.alpha: [A version of Chrome that supports the headless option](https://developers.google.com/web/updates/2017/04/headless-chrome).
 * Git clone the Hyrax repo, use latest stable Ruby, run `bundle install`.
+
+### Supported Solr Releases
+Please be aware that the Solr field schema bundled with Hyrax does not yet support Solr 8.0.x releases.  Hence, one will need to specify an earlier release within the `internal_test_app`.  This can be done by modifying `<hyrax directory>\.internal_test_app\.solr_wrapper.yml` and adding the following line:
+```yaml
+# Place any default configuration for solr_wrapper here
+version: 7.7.1
+# port: 8983
+instance_dir: tmp/solr-development
+```
+Otherwise, errors may occur such as the following when running Solr for the `internal_test_app`:
+```
+Failed to execute solr create: INFO  - 2019-04-01 14:47:39.631; org.apache.solr.util.configuration.SSLCredentialProviderFactory; Processing SSL Credential Provider chain: env;sysprop
+
+ERROR: Error CREATEing SolrCore 'hydra-test': Unable to create core [hydra-test] Caused by: solr.StandardFilterFactory
+```
 
 ## Generate test app
 
@@ -74,21 +90,6 @@ This section assumes that you have generated the test app via `rake engine_cart:
 1. View the app by opening [localhost:3000](http://localhost:3000) in a web browser.
 
 You can now begin develop new features in Hyrax (by modifying/adding code in your `<hyrax directory>`), and test them out immediately in your web browser. In many cases any changes you make will take immediate effect. But, on occasion, you may find you'll need to stop/restart the Rails server (as above).
-
-### Supported Solr Releases
-Please be aware that the Solr field schema bundled with Hyrax does not yet support Solr 8.0.x releases.  Hence, one will need to specify an earlier release within the `internal_test_app`.  This can be done by modifying `<hyrax directory>\.internal_test_app\.solr_wrapper.yml` and adding the following line:
-```yaml
-# Place any default configuration for solr_wrapper here
-version: 7.7.1
-# port: 8983
-instance_dir: tmp/solr-development
-```
-Otherwise, errors may occur such as the following when running Solr for the `internal_test_app`:
-```
-Failed to execute solr create: INFO  - 2019-04-01 14:47:39.631; org.apache.solr.util.configuration.SSLCredentialProviderFactory; Processing SSL Credential Provider chain: env;sysprop
-
-ERROR: Error CREATEing SolrCore 'hydra-test': Unable to create core [hydra-test] Caused by: solr.StandardFilterFactory
-```
 
 ## Cleaning up
 

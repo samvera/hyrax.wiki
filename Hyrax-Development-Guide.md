@@ -138,7 +138,7 @@ From `<hyrax directory>/.internal_test_app`:
 ```bash
 solr_wrapper -v -d solr/config/ -n hydra-test -p 8985
 fcrepo_wrapper -v -p 8986 --no-jms # separate window/tab
-solr_wrapper -v -d solr/config/ -n hyrax-valkyrie-test -p 8987
+solr_wrapper -v -d solr/config/ -n hyrax-valkyrie-test -p 8987  # another separate window/tab
 ```
 
 ## Run tests

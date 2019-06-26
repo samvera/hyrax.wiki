@@ -117,22 +117,28 @@ From `<hyrax directory>/.internal_test_app`, run:
 ```
 rake hydra:test_server
 ```
+In another window, from that same directory, run:
+```
+solr_wrapper -v --config config/solr_wrapper_valkyrie_test.yml
+```
 
 ### Wrapper Method 2
 
-From `<hyrax directory>/.internal_test_app`, if you have `config/solr_wrapper_test.yml` and `config/fcrepo_wrapper_test.yml` (see [Work with test app in the browser](#work-with-test-app-in-the-browser) for more info), run:
+From `<hyrax directory>/.internal_test_app`, you should have these config files after generating the test app (see [Work with test app in the browser](#work-with-test-app-in-the-browser) for more info). Run:
 
 ```bash
 solr_wrapper -v --config config/solr_wrapper_test.yml
 fcrepo_wrapper -v --config config/fcrepo_wrapper_test.yml # separate window/tab
+solr_wrapper -v --config config/solr_wrapper_valkyrie_test.yml # another separate window/tab
 ```
 ### Wrapper Method 3
 
-From `<hyrax directory>/` (not `.internal_test_app`):
+From `<hyrax directory>/.internal_test_app`:
 
 ```bash
 solr_wrapper -v -d solr/config/ -n hydra-test -p 8985
 fcrepo_wrapper -v -p 8986 --no-jms # separate window/tab
+solr_wrapper -v -d solr/config/ -n hyrax-valkyrie-test -p 8987
 ```
 
 ## Run tests

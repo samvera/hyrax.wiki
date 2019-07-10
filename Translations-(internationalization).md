@@ -13,10 +13,14 @@ Here are the steps to get up and running with `i18n-tasks`:
 
 When you're ready to create and update translations based on the current state of the English strings, run the following  commands in this order:
 
-1. **Normalize and sort English translations**: `i18n-tasks normalize en`
-2. **Add missing translations**: `i18n-tasks translate-missing --from en es zh fr it de pt-BR`
-3. **Remove removed translations**: `for locale in de es zh it fr pt-BR; do i18n-tasks missing -t diff -f yaml en | i18n-tasks tree-mv en $locale | i18n-tasks data-remove; done`
-   1. If using `i18n-tasks `0.9.21` or before, do this instead: `for locale in de es zh it fr pt-BR; do i18n-tasks missing -t diff -f yaml en | i18n-tasks tree-rename-key en $locale | i18n-tasks data-remove; done`
+1. **Normalize and sort English translations**:  
+`i18n-tasks normalize en`
+2. **Add missing translations**:  
+`i18n-tasks translate-missing --from en es zh fr it de pt-BR`
+3. **Remove removed translations**:  
+`for locale in de es zh it fr pt-BR; do i18n-tasks missing -t diff -f yaml en | i18n-tasks tree-mv en $locale | i18n-tasks data-remove; done`
+   1. If using `i18n-tasks 0.9.21` or before, do this instead:  
+`for locale in de es zh it fr pt-BR; do i18n-tasks missing -t diff -f yaml en | i18n-tasks tree-rename-key en $locale | i18n-tasks data-remove; done`
 
 Then add, commit, and push your changes.
 

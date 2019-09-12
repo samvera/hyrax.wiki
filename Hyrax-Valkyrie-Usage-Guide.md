@@ -8,6 +8,23 @@ Hyrax currently supports **only** the internal `Wings` adapter. This is necessar
 
 ## Models
 
+### Casting ActiveFedora models to Valkyrie
+
+Existing `ActiveFedora` models are extended with `Wings::Valkyrizable` this adds a method `#valkyrie_resource` which can be used to retrieve an equivalent resource for any given model instance.
+
+```ruby
+work     = GenericWork.create(title: ['Comet in Moominland'])
+resource = work.valkyrie_resource
+
+resource.title # => ["Comet in Moominland"]
+resource.title = ["Mumintrollet på kometjakt"]
+
+Hyrax.persister.save(resource: resource)
+
+work.reload
+work.title # => ["Mumintrollet på kometjakt"]
+```
+
 ## Indexing
 
 ## Permissions

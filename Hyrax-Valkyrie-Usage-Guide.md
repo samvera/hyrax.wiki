@@ -60,6 +60,10 @@ These are listed here in order of decreasing granularity. More specifically: `vi
 
 #### Permission Manager
 
+`Hyrax::PermissionManager` provides setters and getters for the three most common permission modes: `discover`, `edit`, and `read`. All the permission manager actions take place through accessors of the style `[mode]_users=`/`[mode]_groups=`.
+
+Permission manager acls can be saved with `permission_manager.acl.save`.
+
 #### Access Control List
 
 The `Hyrax::AccessControlList` service provides two DSLs for editing permissions with a high degree of control: `#add`/`#delete`, and `#grant`/`#revoke`. Broadly speaking, the `#grant`/`#revoke` DSL has greater integration with the rest of Hyrax, while the `#add`/`#delete` DSL offers more direct control over the ACL data.

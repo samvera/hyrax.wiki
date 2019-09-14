@@ -74,6 +74,8 @@ acl      = Hyrax::AccessControlList.new(resource: resource)
 acl.permissions # => #<Set: {}>
 ```
 
+ACLs come with a save method
+
 ##### `#add`/`#delete`
 
 Use the `#add`/`#delete` API when you prefer to work directly with `Permission` objects. For example, if an external API or sophisticated user has provided the `access_to`, `agent`, and `mode` triplets directly.
@@ -88,7 +90,24 @@ acl.permissions # => #<Set: {}>
 
 ##### `#grant`/`#revoke`
 
+In general, it will be simpler and just as accurate to use the `#grant`/`#revoke` DSL. This assumes that the `resource` passed to your `AccessControlList` is the target for each permission (this is an assumption made in permission retrieval, as well). Given this, you can use the `#grant` and `#revoke` methods to specify the access mode you want to edit, and the chained `#to`/`#from` methods to specify a user or group.
 
+```ruby
+user  = User.create(email: 'me@example.com', password: 'password')
+group = Hyrax::Group.new('my_group')
+
+acl.grant(:edit).to(user)
+acl.grant(:discover).to(group)
+
+acl.permissions
+# => #<Set: {#<Hyrax::Permission access_to=#<Valkyrie::ID:0x000055eba6dbeb28 @id="4e0683ac-c216-4190-bd76-221fd34bc4dd"> agent="me@example.com" mode=:edit>,
+ #<Hyrax::Permission access_to=#<Valkyrie::ID:0x000055eba6e90b50 @id="4e0683ac-c216-4190-bd76-221fd34bc4dd"> agent="group/my_group" mode=:discover>}>
+
+acl.revoke(:discover).from(group) 
+
+acl.permissions
+# => #<Set: {#<Hyrax::Permission access_to=#<Valkyrie::ID:0x000055c34667ae08 @id="f0274d86-9319-4d89-b9e9-562f6a2329db"> agent="me@example.com" mode=:edit>}>
+```
 
 ### Querying access control for a `Resource`
 

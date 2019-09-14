@@ -62,7 +62,7 @@ These are listed here in order of decreasing granularity. More specifically: `vi
 
 #### Access Control List
 
-The `Hyrax::AccessControlList` service provides two DSLs for editing permissions: `#add`/`#delete`, and `#grant`/`#revoke`.
+The `Hyrax::AccessControlList` service provides two DSLs for editing permissions with a high degree of control: `#add`/`#delete`, and `#grant`/`#revoke`. Broadly speaking, the `#grant`/`#revoke` DSL has greater integration with the rest of Hyrax, while the `#add`/`#delete` DSL offers more direct control over the ACL data.
 
 To use either DSL, begin by initializing a `Hyrax::AccessControlList`:
 

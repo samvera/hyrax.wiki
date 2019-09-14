@@ -54,11 +54,41 @@ To support ergonomic use, Hyrax provides a variety of systems for manipulating a
  - "*_users/*_groups" supports setting mode/agent pairs with a simple DSL via `Hyrax::PermissionManager`
  - `Hyrax::AccessControlList` provides a DSL for managing ACL entries directly.
 
+These are listed here in order of decreasing granularity. More specifically: `visibility` management depends on `PermissionManager` for all its work; `PermissionManager` similarly uses `AccessControlList`; and `AccessControlList` edits the base-truth `AccessControl`/`Permission` objects directly.
+
 #### Visibility
 
 #### Permission Manager
 
 #### Access Control List
+
+The `Hyrax::AccessControlList` service provides two DSLs for editing permissions: `#add`/`#delete`, and `#grant`/`#revoke`.
+
+To use either DSL, begin by initializing a `Hyrax::AccessControlList`:
+
+```ruby
+resource = BookResource.new(title: 'Comet in Moominland')
+resource = Hyrax.persister.save(resource: resource)
+acl      = Hyrax::AccessControlList.new(resource: resource)
+
+acl.permissions # => #<Set: {}>
+```
+
+##### `#add`/`#delete`
+
+Use the `#add`/`#delete` API when you prefer to work directly with `Permission` objects. For example, if an external API or sophisticated user has provided the `access_to`, `agent`, and `mode` triplets directly.
+
+```ruby
+acl << Hyrax::Permission.new(access_to: resource.id, agent: 'moomin', mode: :read) # add is an alias
+acl.permissions # => #<Set: {#<Hyrax::Permission access_to=#<Valkyrie::ID:0x0000557a7c4581b0 @id="e9c4a3a5-d7f4-4e03-af9d-a5d64f0ac90b"> agent="moomin" mode=:read>}>
+
+acl.delete Hyrax::Permission.new(access_to: resource.id, agent: 'moomin', mode: :read)
+acl.permissions # => #<Set: {}>
+```
+
+##### `#grant`/`#revoke`
+
+
 
 ### Querying access control for a `Resource`
 

@@ -74,8 +74,6 @@ acl      = Hyrax::AccessControlList.new(resource: resource)
 acl.permissions # => #<Set: {}>
 ```
 
-ACLs come with a save method
-
 ##### `#add`/`#delete`
 
 Use the `#add`/`#delete` API when you prefer to work directly with `Permission` objects. For example, if an external API or sophisticated user has provided the `access_to`, `agent`, and `mode` triplets directly.
@@ -107,6 +105,17 @@ acl.revoke(:discover).from(group)
 
 acl.permissions
 # => #<Set: {#<Hyrax::Permission access_to=#<Valkyrie::ID:0x000055c34667ae08 @id="f0274d86-9319-4d89-b9e9-562f6a2329db"> agent="me@example.com" mode=:edit>}>
+```
+#### Persisting ACLs
+
+ACLs can be saved and reloaded as follows:
+
+```ruby
+acl.save
+
+new_acl = Hyrax::AccessControlList.new(resource: resource)
+new_acl.permissions
+# => #<Set: {#<Hyrax::Permission access_to=#<Valkyrie::ID:0x000055c3473685c0 @id="f0274d86-9319-4d89-b9e9-562f6a2329db"> agent="me@example.com" mode=:edit>}
 ```
 
 ### Querying access control for a `Resource`

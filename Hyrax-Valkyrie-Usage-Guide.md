@@ -50,9 +50,9 @@ The `Permission` objects associated with a `Resource` via `AccessControl` are **
 
 To support ergonomic use, Hyrax provides a variety of systems for manipulating access controls. These can be thought of as layers or projections on the base-truth ACLs:
 
-    - "visibility" supports the generic "public", "institutional", and "restricted" access groups available in the UI.
-    - "*_users/*_groups" supports setting mode/agent pairs with a simple DSL via `Hyrax::PermissionManager`
-    - `Hyrax::AccessControlList` provides a DSL for managing ACL entries directly.
+ - "visibility" supports the generic "public", "institutional", and "restricted" access groups available in the UI.   
+ - "*_users/*_groups" supports setting mode/agent pairs with a simple DSL via `Hyrax::PermissionManager`
+ - `Hyrax::AccessControlList` provides a DSL for managing ACL entries directly.
 
 #### Visibility
 

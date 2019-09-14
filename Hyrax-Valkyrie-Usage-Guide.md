@@ -42,4 +42,24 @@ work.title # => ["Mumintrollet på kometjakt"]
 
 **This content is dependent on merge of [#3938](https://github.com/samvera/hyrax/pull/3938).**
 
- Hyrax permissions are managed via [Access Control List](https://en.wikipedia.org/wiki/Access-control_list) (ACL) style permissions. These are managed by `Hyrax::AccessControl` resources which, in turn, contain sets of `Hyrax::Permission` resources.
+ Hyrax permissions are managed via [Access Control List](https://en.wikipedia.org/wiki/Access-control_list) (ACL) style permissions. These are managed by `Hyrax::AccessControl` resources which, in turn, contain sets of `Hyrax::Permission` resources. `Hyrax::AccessControl` points back to any `Hyrax::Resource` via its `#access_to` attribute.
+
+The `Permission` objects associated with a `Resource` via `AccessControl` are **the canonical** rules for access throughout the system.
+
+### Using Permissions
+
+To support ergonomic use, Hyrax provides a variety of systems for manipulating access controls. These can be thought of as layers or projections on the base-truth ACLs:
+
+    - "visibility" supports the generic "public", "institutional", and "restricted" access groups available in the UI.
+    - "*_users/*_groups" supports setting mode/agent pairs with a simple DSL via `Hyrax::PermissionManager`
+    - `Hyrax::AccessControlList` provides a DSL for managing ACL entries directly.
+
+#### Visibility
+
+#### Permission Manager
+
+#### Access Control List
+
+### Querying access control for a `Resource`
+
+Hyrax provides a custom query for finding the `AccessControl` for any given resource in the form of `find_access_control_for(resource:)`. 

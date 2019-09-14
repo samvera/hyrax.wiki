@@ -39,3 +39,7 @@ work.title # => ["Mumintrollet på kometjakt"]
 ## Indexing
 
 ## Permissions
+
+**This content is dependent on merge of [#3938](https://github.com/samvera/hyrax/pull/3938).**
+
+ Hyrax permissions are managed via [Access Control List](https://en.wikipedia.org/wiki/Access-control_list) (ACL) style permissions. These are managed by `Hyrax::AccessControl` resources which, in turn, contain sets of `Hyrax::Permission` resources.

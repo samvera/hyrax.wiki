@@ -40,8 +40,6 @@ work.title # => ["Mumintrollet på kometjakt"]
 
 ## Permissions
 
-**This content is dependent on merge of [#3938](https://github.com/samvera/hyrax/pull/3938).**
-
  Hyrax permissions are managed via [Access Control List](https://en.wikipedia.org/wiki/Access-control_list) (ACL) style permissions. These are managed by `Hyrax::AccessControl` resources which, in turn, contain sets of `Hyrax::Permission` resources. `Hyrax::AccessControl` points back to any `Hyrax::Resource` via its `#access_to` attribute.
 
 The `Permission` objects associated with a `Resource` via `AccessControl` are **the canonical** rules for access throughout the system.

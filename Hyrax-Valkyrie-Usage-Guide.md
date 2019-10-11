@@ -36,6 +36,24 @@ work.reload
 work.title # => ["Mumintrollet på kometjakt"]
 ```
 
+Casting to Valkyrie in this way allows you to start using Valkyrie natively in local application code by writing new local services (or converting existing ones) to Valkyrie-only. For example:
+
+```ruby
+class MyService
+  def initialize(model:, persister: Hyrax.persister)
+    @model = model
+    @persister = persister
+  end
+
+  def do_something(args)
+    # do work based on `args` here
+    @persister.save(resource: model)
+  end
+end
+```
+
+Calling code that relies on `ActiveFedora` can now do `MyService.new(model: curation_concern.valkyrie_resource).do_something`. **We recommend this pattern** for Hyrax adopters anticipating a Valkyrie migration and seeking to avoid writing greenfield code in `ActiveFedora`, as well as for existing users looking to begin a code migration immediately.
+
 ## Controllers
 
 `WorksControllerBehavior` has extremely limited support for Valkyrie native `Hyrax::Work` models. We expect this support to expand quickly, and extend into other Hyrax-provided controllers and mix-ins.

@@ -19,6 +19,10 @@ These methods are:
 
 ## Models
 
+### Using Valkyrie Models Natively
+
+Defining custom models for use with Valkyrie has good support as of Hyrax 3.0.0-rc1. 
+
 ### Casting ActiveFedora models to Valkyrie
 
 Existing `ActiveFedora` models are extended with `Wings::Valkyrizable` this adds a method `#valkyrie_resource` which can be used to retrieve an equivalent resource for any given model instance.
@@ -35,6 +39,8 @@ Hyrax.persister.save(resource: resource)
 work.reload
 work.title # => ["Mumintrollet på kometjakt"]
 ```
+
+This works regardless of whether a "native" Valkyrie model is defined (as described above).
 
 Casting to Valkyrie in this way allows you to start using Valkyrie natively in local application code by writing new local services (or converting existing ones) to Valkyrie-only. For example:
 

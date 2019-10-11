@@ -21,7 +21,15 @@ These methods are:
 
 ### Using Valkyrie Models Natively
 
-Defining custom models for use with Valkyrie has good support as of Hyrax 3.0.0-rc1. 
+Defining custom models for use with Valkyrie has good support as of Hyrax 3.0.0-rc2.
+
+```ruby
+class Book < Hyrax::Resource
+  include Hyrax::Schema(:core_metadata) 
+  
+  attribute :author, Valkyrie::Types::String
+end
+```
 
 ### Casting ActiveFedora models to Valkyrie
 

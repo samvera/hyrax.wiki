@@ -52,7 +52,9 @@ class MyService
 end
 ```
 
-Calling code that relies on `ActiveFedora` can now do `MyService.new(model: curation_concern.valkyrie_resource).do_something`. **We recommend this pattern** for Hyrax adopters anticipating a Valkyrie migration and seeking to avoid writing greenfield code in `ActiveFedora`, as well as for existing users looking to begin a code migration immediately.
+Calling code that relies on `ActiveFedora` can now do `MyService.new(model: curation_concern.valkyrie_resource).do_something`.
+
+**We recommend this pattern** for Hyrax adopters anticipating a Valkyrie migration and seeking to avoid writing greenfield code in `ActiveFedora`, as well as for existing users looking to begin a code migration immediately.
 
 ## Controllers
 

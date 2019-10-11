@@ -36,6 +36,19 @@ work.reload
 work.title # => ["Mumintrollet på kometjakt"]
 ```
 
+## Controllers
+
+`WorksControllerBehavior` has extremely limited support for Valkyrie native `Hyrax::Work` models. We expect this support to expand quickly, and extend into other Hyrax-provided controllers and mix-ins.
+
+For Works controllers, tell the controller to use your Valkyrie-native model using by setting `curation_concern_type` on the controller class:
+
+```ruby
+class BookResourceController < ApplicationController
+  include Hyrax::WorksControllerBehavior
+  self.curation_concern_type = Hyrax::Test::BookResource
+end
+```
+
 ## Indexing
 
 ## Permissions

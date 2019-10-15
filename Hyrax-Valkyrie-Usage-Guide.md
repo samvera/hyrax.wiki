@@ -72,6 +72,20 @@ Calling code that relies on `ActiveFedora` can now do `MyService.new(model: cura
 
 **We recommend this pattern** for Hyrax adopters anticipating a Valkyrie migration and seeking to avoid writing greenfield code in `ActiveFedora`, as well as for existing users looking to begin a code migration immediately.
 
+## Queries
+
+### Valkyrie Queries
+
+The default [Valkyrie Queries](https://github.com/samvera/valkyrie/wiki/Queries) are supported in Hyrax, including for the Wings adapter.
+
+### Custom Queries
+
+`Hyrax` extends Valkyrie by adding a number of ["custom queries"](https://github.com/samvera/valkyrie/wiki/Queries#custom-queries). We *always* ship custom queries with a base implementation in terms of the base Valkyrie queries. This ensures compatibility across adapters, while optimized versions are provided on a per-adapter basis.
+
+#### *Navigators*
+
+TK
+
 ## Controllers
 
 `WorksControllerBehavior` has extremely limited support for Valkyrie native `Hyrax::Work` models. We expect this support to expand quickly, and extend into other Hyrax-provided controllers and mix-ins.

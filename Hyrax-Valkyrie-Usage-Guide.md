@@ -33,6 +33,10 @@ class Book < Hyrax::Resource
 end
 ```
 
+### Identifiers
+
+TK
+
 ### Casting ActiveFedora models to Valkyrie
 
 Existing `ActiveFedora` models are extended with `Wings::Valkyrizable` this adds a method `#valkyrie_resource` which can be used to retrieve an equivalent resource for any given model instance.

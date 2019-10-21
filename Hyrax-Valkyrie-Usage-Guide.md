@@ -192,3 +192,8 @@ new_acl.permissions
 ### Querying access control for a `Resource`
 
 Hyrax provides a custom query for finding the `AccessControl` for any given resource in the form of `find_access_control_for(resource:)`. 
+
+
+### Resources 
+
+* [Valkyrie Wiki](https://github.com/samvera/valkyrie/wiki)

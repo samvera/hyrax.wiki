@@ -23,7 +23,7 @@ These methods are:
 
 ### Using Valkyrie Models Natively
 
-Defining custom models for use with Valkyrie has good support as of Hyrax 3.0.0-rc2.
+Defining custom models for use with Valkyrie has good support as of Hyrax 3.0.0-rc2. For example:
 
 ```ruby
 class Book < Hyrax::Resource
@@ -39,7 +39,7 @@ TK
 
 ### Casting ActiveFedora models to Valkyrie
 
-Existing `ActiveFedora` models are extended with `Wings::Valkyrizable` this adds a method `#valkyrie_resource` which can be used to retrieve an equivalent resource for any given model instance.
+Existing `ActiveFedora` models are extended with `Wings::Valkyrizable`. This adds a method `#valkyrie_resource` which can be used to retrieve an equivalent resource for any given model instance.
 
 ```ruby
 work     = GenericWork.create(title: ['Comet in Moominland'])

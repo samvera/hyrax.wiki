@@ -6,11 +6,13 @@ This guide aims to document recommended use of Valkyrie for [Hyrax-based applica
 
 ## Adapters
 
-Hyrax currently supports **only** the internal [Wings](https://github.com/samvera/hyrax/blob/master/lib/wings.rb) adapter. This is necessary since the majority of the code base still uses the legacy ActiveFedora models and support code. `Wings` targets full compatibility with this code by using ActiveFedora internally. Hyrax sets this adapter as the `Valkyrie.config.metadata_adapter` on start-up.
+Hyrax currently supports **only** the internal [Wings](https://github.com/samvera/hyrax/blob/master/lib/wings.rb) adapter. This is necessary since the majority of the code base still uses the legacy ActiveFedora models and support code. `Wings` targets full compatibility with this code by using ActiveFedora internally. By default, Hyrax sets the `:wings_adapter` as the `Valkyrie.config.metadata_adapter` on start-up.
 
 ### Using the Hyrax adapters
 
 Throughout Hyrax, we use localized methods to retrieve the metadata and storage adapters, persisters, and query services. For downstream applications, these methods are the preferred way of retrieving these Valkyrie components. Using them guarantees that the application will use the same components for these tasks as are used by Hyrax, even if Hyrax's defaults change.
+
+__NOTE__: currently, `:wings_adapter` is the only adapter supported. Errors will occur when attempting to use other adapters. 
 
 These methods are:
 

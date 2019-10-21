@@ -202,3 +202,5 @@ Hyrax provides a custom query for finding the `AccessControl` for any given reso
 ### Resources 
 
 * [Valkyrie Wiki](https://github.com/samvera/valkyrie/wiki)
+* [Hyrax Development Guide](https://github.com/samvera/hyrax/wiki/Hyrax-Development-Guide)
+* [Hyrax Management Guide](https://github.com/samvera/hyrax/wiki/Hyrax-Management-Guide)

@@ -2,7 +2,7 @@ As of 3.0.0 Hyrax has limited experimental support for [Valkyrie](https://github
 
 `Valkyrie` handles persistence a bit differently from `ActiveFedora` (and `ActiveRecord`). It implements the [*Data Mapper* pattern](https://martinfowler.com/eaaCatalog/dataMapper.html), splitting models into a thin layer separated from the database by a data mapper (an "*adapter*"). This keeps application logic, display, indexing, forms, etc... decoupled from data persistence, offering improved flexibility for applications.
 
-This guide aims to document recommended use of Valkyrie for Hyrax-based applications, and internally within the Hyrax code base. For now, it will also document known limitations of the Wings adapter. 
+This guide aims to document recommended use of Valkyrie for [Hyrax-based applications](https://github.com/samvera/hyrax), and internally within the Hyrax code base. For now, it will also document known limitations of the Wings adapter. 
 
 ## Adapters
 

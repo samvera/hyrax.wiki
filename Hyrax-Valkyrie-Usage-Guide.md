@@ -12,14 +12,14 @@ Hyrax currently supports **only** the internal [Wings](https://github.com/samver
 
 Throughout Hyrax, we use localized methods to retrieve the metadata and storage adapters, persisters, and query services. For downstream applications, these methods are the preferred way of retrieving these Valkyrie components. Using them guarantees that the application will use the same components for these tasks as are used by Hyrax, even if Hyrax's defaults change.
 
-__NOTE__: currently, `:wings_adapter` is the only adapter supported. Errors will occur when attempting to use other adapters. 
-
 These methods are:
 
   - `Hyrax.persister`
   - `Hyrax.metadata_adapter`
   - `Hyrax.storage_adapter`
   - `Hyrax.query_service`
+
+__NOTE__: currently, `:wings_adapter` is the only adapter supported. Errors will occur when attempting to use other adapters. 
 
 ## Models
 

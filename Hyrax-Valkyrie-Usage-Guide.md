@@ -1,4 +1,4 @@
-As of 3.0.0 Hyrax has limited experimental support for [Valkyrie](https://github.com/samvera/valkyrie/wiki) as a replacement for `ActiveFedora`. This is provided through an specialized Valkyrie adapter called [`Wings`](https://github.com/samvera/hyrax/blob/master/lib/wings.rb) (for "Hyrax-on-Wings").
+As of 3.0.0 Hyrax has limited experimental support for [Valkyrie](https://github.com/samvera/valkyrie/wiki) as a replacement for `ActiveFedora`. This is provided through a specialized Valkyrie adapter called [`Wings`](https://github.com/samvera/hyrax/blob/master/lib/wings.rb) (for "Hyrax-on-Wings").
 
 `Valkyrie` handles persistence a bit differently from `ActiveFedora` (and `ActiveRecord`). It implements the [*Data Mapper* pattern](https://martinfowler.com/eaaCatalog/dataMapper.html), splitting models into a thin layer separated from the database by a data mapper (an "*adapter*"). This keeps application logic, display, indexing, forms, etc... decoupled from data persistence, offering improved flexibility for applications.
 

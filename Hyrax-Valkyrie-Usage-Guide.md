@@ -88,7 +88,7 @@ The default [Valkyrie Queries](https://github.com/samvera/valkyrie/wiki/Queries)
 
 #### *Navigators*
 
-TK
+These are a class of ["custom queries"](https://github.com/samvera/valkyrie/wiki/Queries#custom-queries) that allow for navigation from a resource to children collections, filesets, works, etc. 
 
 ## Controllers
 

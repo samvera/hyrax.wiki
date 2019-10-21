@@ -80,7 +80,7 @@ Calling code that relies on `ActiveFedora` can now do `MyService.new(model: cura
 
 ### Valkyrie Queries
 
-The default [Valkyrie Queries](https://github.com/samvera/valkyrie/wiki/Queries) are supported in Hyrax, including for the Wings adapter.
+The default [Valkyrie Queries](https://github.com/samvera/valkyrie/wiki/Queries) are supported in Hyrax, including in the Wings adapter.
 
 ### Custom Queries
 

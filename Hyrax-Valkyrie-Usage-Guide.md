@@ -1,8 +1,13 @@
-As of 3.0.0 Hyrax has limited experimental support for [Valkyrie](https://github.com/samvera/valkyrie/wiki) as a replacement for `ActiveFedora`. This is provided through a specialized Valkyrie adapter called [`Wings`](https://github.com/samvera/hyrax/blob/master/lib/wings.rb) (for "Hyrax-on-Wings").
 
+## Overview
+As of 3.0.0 Hyrax has limited experimental support for [Valkyrie](https://github.com/samvera/valkyrie/wiki) as a replacement for `ActiveFedora`. This is provided through a specialized Valkyrie adapter called [`Wings`](https://github.com/samvera/hyrax/blob/master/lib/wings.rb) (for "Hyrax-on-Wings"). This guide aims to document recommended use of Valkyrie for [Hyrax-based applications](https://github.com/samvera/hyrax), and internally within the Hyrax code base. For now, it will also document known limitations of the Wings adapter. 
+
+#### Who is this guide for?
+This usage guide is primarily intended for individuals with some experience implementing a Hyrax-based application and specifically working with its patterns and architecture.  Direct reference is made to Hyrax components to illustrate integration strategies or to help correlate preexisting Hyrax knowledge to Valkyrie equivalents. These prerequisite topics are well documented in the [Hyrax Development](https://github.com/samvera/hyrax/wiki/Hyrax-Development-Guide) and [Hyrax Management](https://github.com/samvera/hyrax/wiki/Hyrax-Management-Guide) Guides.
+
+## Persistence
 `Valkyrie` handles persistence a bit differently from `ActiveFedora` (and `ActiveRecord`). It implements the [*Data Mapper* pattern](https://martinfowler.com/eaaCatalog/dataMapper.html), splitting models into a thin layer separated from the database by a data mapper (an "*adapter*"). This keeps application logic, display, indexing, forms, etc... decoupled from data persistence, offering improved flexibility for applications.
 
-This guide aims to document recommended use of Valkyrie for [Hyrax-based applications](https://github.com/samvera/hyrax), and internally within the Hyrax code base. For now, it will also document known limitations of the Wings adapter. 
 
 ## Adapters
 

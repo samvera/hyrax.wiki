@@ -208,3 +208,4 @@ Hyrax provides a custom query for finding the `AccessControl` for any given reso
 * [Valkyrie Wiki](https://github.com/samvera/valkyrie/wiki)
 * [Hyrax Development Guide](https://github.com/samvera/hyrax/wiki/Hyrax-Development-Guide)
 * [Hyrax Management Guide](https://github.com/samvera/hyrax/wiki/Hyrax-Management-Guide)
+* [Hyrax-Valkyrization Transition Patterns](https://docs.google.com/document/d/1f9yDjtkXapFf1DYLyPhprnB4CPGaZw9p_k8T_tcor-U/edit#heading=h.179nud2diqyw)

@@ -116,7 +116,9 @@ end
 
 ## Indexing
 
-Hyrax uses an early version of a [Valkyrie Write-Only (indexing) Adapter](https://github.com/samvera/valkyrie/issues/598).
+Hyrax uses an early version of a [Valkyrie Write-Only (indexing) Adapter](https://github.com/samvera/valkyrie/issues/598). The adapter is accessible as `Hyrax.index_adapter`.
+
+### 
 
 ## Permissions
 

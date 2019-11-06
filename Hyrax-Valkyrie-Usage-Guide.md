@@ -116,6 +116,8 @@ end
 
 ## Indexing
 
+Hyrax uses an early version of a [Valkyrie Write-Only (indexing) Adapter](https://github.com/samvera/valkyrie/issues/598).
+
 ## Permissions
 
  Hyrax permissions are managed via [Access Control List](https://en.wikipedia.org/wiki/Access-control_list) (ACL) style permissions. These are managed by `Hyrax::AccessControl` resources which, in turn, contain sets of `Hyrax::Permission` resources. `Hyrax::AccessControl` points back to any `Hyrax::Resource` via its `#access_to` attribute.

@@ -24,7 +24,7 @@ The Hyrax Development Guide is for people who want to modify Hyrax itself. See t
 
 # Grab an issue
 
-If you're interested in picking up an issue in Hyrax, feel free to look over the issues marked "ready" in GitHub (or browse the "Ready" column in [Hyrax's waffle board](https://waffle.io/projecthydra-labs/hyrax)). When you find an issue you'd like to work on, please do assign yourself the issue in GitHub. This is an important step that signals to other developers that you're working on the issue and that they shouldn't pick it up too.
+If you're interested in picking up an issue in Hyrax, feel free to look over the issues marked "ready" in GitHub. When you find an issue you'd like to work on, please assign yourself the issue in GitHub. This is an important step that signals to other developers that you're working on the issue and that they shouldn't pick it up too.
 
 # Setup development environment
 

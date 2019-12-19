@@ -42,11 +42,11 @@ end
 
 ### Identifiers
 
-It is important to understand how Wings provides compatibility with ActiveFedora to ensure that it still functions with its supplied strategies for managing identifiers (i.e. custom ID minters via [Noid](https://github.com/samvera/noid-rails) identifier services).
+It is important to understand how Wings provides compatibility with ActiveFedora to ensure that it still functions with Hyrax's strategies for managing identifiers (e.g. custom ID minters via [Noid](https://github.com/samvera/noid-rails) identifier services).
 
-As Wings is essentially an adapter translating on behalf of ActiveFedora, it still persists and receives identifiers in its normal way, according to the minter configuration. For this to work on the Valkyrie side, the minted identifier is tracked as a secondary alternate identifier in addition to its primary identifier strategy (see [PR #419](https://github.com/samvera/valkyrie/pull/419))
+As Wings is an adapter translating on behalf of ActiveFedora, it persists and receives identifiers in normal way, according to the minter configuration. For this to work on the Valkyrie side, the minted identifier is tracked as a secondary alternate identifier in addition to its primary identifier strategy (see [PR #419](https://github.com/samvera/valkyrie/pull/419))
 
-In a purely Wings context, this alternate ID presents no special issues, with the *caveat* that it *will require consideration* in future migration scenarios. In a persistence migration from a Wings-based application to Valkyrie, this identifier resolution will require...?
+In a purely Wings context, this alternate ID presents no special issues, with the *caveat* that it *will require consideration* in future migration scenarios. 
 
 ### Casting ActiveFedora models to Valkyrie
 

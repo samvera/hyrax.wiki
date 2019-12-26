@@ -116,9 +116,11 @@ end
 
 ## Indexing
 
-Hyrax uses an early version of a [Valkyrie Write-Only (indexing) Adapter](https://github.com/samvera/valkyrie/issues/598). The adapter is accessible as `Hyrax.index_adapter`.
+The transition to Valkyrie represents a major rework of how Hyrax handles its Solr index. Historically, `ActiveFedora` has given us indexing behavior that is tightly coupled to object CRUD. Whenever we write to an model object, the ORM handles that as a non-atomic update to both Fedora and Solr. This has been motivated by Fedora's lack of a query interface; i.e. we need the Solr index to provide *real time* query and read-optimized access when handling requests.
 
-### 
+Valkyrie encourages us to decouple the two data stores.
+
+This interface represents an early version of a [Valkyrie Write-Only (indexing) Adapter](https://github.com/samvera/valkyrie/issues/598).
 
 ## Permissions
 

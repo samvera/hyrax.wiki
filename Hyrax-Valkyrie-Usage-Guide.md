@@ -8,7 +8,6 @@ This usage guide is primarily intended for individuals with some experience impl
 ## Persistence
 `Valkyrie` handles persistence a bit differently from `ActiveFedora` (and `ActiveRecord`). It implements the [*Data Mapper* pattern](https://martinfowler.com/eaaCatalog/dataMapper.html), splitting models into a thin layer separated from the database by a data mapper (an "*adapter*"). This keeps application logic, display, indexing, forms, etc... decoupled from data persistence, offering improved flexibility for applications.
 
-
 ## Adapters
 
 Hyrax currently supports **only** the internal [Wings](https://github.com/samvera/hyrax/blob/master/lib/wings.rb) adapter. This is necessary since the majority of the code base still uses the legacy ActiveFedora models and support code. `Wings` targets full compatibility with this code by using ActiveFedora internally. By default, Hyrax sets the `:wings_adapter` as the `Valkyrie.config.metadata_adapter` on start-up.

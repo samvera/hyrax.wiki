@@ -14,3 +14,11 @@ In a separate terminal window run the following command to run the Rails applica
     bundle exec rails s
 
 With this approach you can stop and restart the Rails application without having to kill Fedora and Solr.
+
+One caveat in all of this is, based on the implementations of solr_wrapper, fcrepo_wrapper, and engine_cart, the above tasks will download new Solr and Fedora instances if:
+
+1) You rebuild your EngineCart created internal_test_app
+2) SOLR releases a new version
+3) FCRepo releases a new version
+
+For guidance on how to minimize re-downloads you'll want to specify a custom --config (or additional settings). See https://github.com/jeremyf/samvera-configs for additional guidance.

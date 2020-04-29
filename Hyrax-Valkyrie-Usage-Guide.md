@@ -112,6 +112,17 @@ class BookResourceController < ApplicationController
   self.curation_concern_type = Hyrax::Test::BookResource
 end
 ```
+## Forms
+
+Forms for Valkyrie models use Reform-based `Valkyrie::ChangeSet` instances as the basis for forms. 
+
+```ruby
+class MonographForm < Hyrax::Forms::ResourceForm(Monograph)
+  self.required_fields = [:title, :creator, :rights_statement]
+
+  # other WorkForm-like configuration here
+end
+```
 
 ## Indexing
 

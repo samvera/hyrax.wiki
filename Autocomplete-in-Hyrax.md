@@ -35,7 +35,7 @@ There are some fields that come with autocomplete turned on by default. The loca
 uses GeoNames, but you need to provide credentials in `config/hyrax.rb` for it to work. 
 
 Subject & language use local vocabularies by default. You can read about how to set those up 
-in the [Questioning Authority README]((https://github.com/projecthydra-labs/questioning_authority/blob/master/README.md). 
+in the [Questioning Authority README](https://github.com/projecthydra-labs/questioning_authority/blob/master/README.md). 
 
 # Activating a dropdown with authorities
 

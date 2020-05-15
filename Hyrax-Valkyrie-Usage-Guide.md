@@ -118,11 +118,13 @@ Forms for Valkyrie models use [Reform-based](http://trailblazer.to/gems/reform/i
 
 ```ruby
 class MonographForm < Hyrax::Forms::ResourceForm(Monograph)
-  property :title, required: true
+  property :title, required: true, primary: true
 end
 ```
 
 Forms handle processing and validation of user input with a "dirty tracking" approach; that is, by keeping track of un-persisted changes to models.
+
+When configuring properties, arbitrary keys and values can be added to clarify field definition. This can be useful for applications to customize how the form is built by the view.  By default, Hyrax respects `:primary` and `:required`, as boolean flags.
 
 ## Indexing
 

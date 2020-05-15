@@ -114,15 +114,15 @@ end
 ```
 ## Forms
 
-Forms for Valkyrie models use Reform-based `Valkyrie::ChangeSet` instances as the basis for forms. 
+Forms for Valkyrie models use [Reform-based](http://trailblazer.to/gems/reform/index.html) [`Valkyrie::ChangeSet`](https://github.com/samvera/valkyrie/wiki/ChangeSets-and-Dirty-Tracking) instances as the basis for forms. 
 
 ```ruby
 class MonographForm < Hyrax::Forms::ResourceForm(Monograph)
-  self.required_fields = [:title, :creator, :rights_statement]
-
-  # other WorkForm-like configuration here
+  property :title, required: true
 end
 ```
+
+Forms handle processing and validation of user input with a "dirty tracking" approach; that is, by keeping track of un-persisted changes to models.
 
 ## Indexing
 

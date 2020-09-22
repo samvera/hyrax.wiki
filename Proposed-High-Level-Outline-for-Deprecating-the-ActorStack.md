@@ -27,16 +27,23 @@ For `ActiveFedora::Base` we build the `actor_environment`, analogue to Rack midd
 
 Multiple actors compose the stack (see `./app/services/hyrax/default_middleware_stack.rb`).  Each actor implements a `create` and `update` method that receives the `actor_environment`.
 
-The pattern of each actor is as follows: `validate && next_actor.act && do_something`.
+The pattern of each actor is roughly as follows:
 
-1.  Validates the given actor environment based on the current actor’s “area of focus”
-    1.  Add errors if not valid
-2.  If valid, calls the next step in the actor stack
-3.  If the called next step is true, perform state changing operations based on “area of focus”
+1.  Do something before calling the next actor in the stack
+    a. Validation?
+    b. Alter params?
+    c. Make data changes?
+    d. Launch a job?
+    e. It all depends on the implementation 
+2.  Call the next step in the actor stack
+3.  Do something after calling the next actor in the stack
+    a. As step one, it could be just about anything
 
-With multiple actors in the stack, as we work our way down the stack, we stop at the first encountered error.
+With multiple actors in the stack, as we work our way down the stack, we stop when the actor returns from the called method; It could stop because of an error or because validation failed or some other reason.
 
-If we work our way down to the bottom of the stack, without errors, we begin applying state changing operations as we traverse back up the stack.  During this process we hope to not encounter errors/exceptions, as this will leave our data in a partially changed state (e.g. we have minimal transactionality).
+It should be noted that many "states" might change in the process.  The actor stack as implemented, mutates parameters, the given curation_concern, and the persistence and indexing layers.  There is minimal transactionality surrounding this behavior, so we can easily end up with partially applied processes.
+
+This loose pattern allows for the flexibility of before and after behavior, but creates an opaque process.  To know what's happening, you need to follow the stack, and look at what happens both before and after calling the next actor.
 
 For the other case (e.g. not `ActiveFedora::Base`), we separate the validations (e.g. `form.validate`)from the state changing operations (e.g. `transactions[‘change_set.create_work’].call(form)`).
 

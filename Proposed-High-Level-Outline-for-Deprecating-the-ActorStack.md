@@ -68,4 +68,9 @@ From `./app/services/hyrax/default_middleware_stack.rb` we have the following ac
 -   `Hyrax::Actors::ModelActor`
 -   `Hyrax::Actors::InitializeWorkflowActor`
 
-These need to be teased their validations extracted into a `form` object, and their state changing actions extracted into a `transaction` object.
+The above actors in the actor stack need to be closely read, extracting logic for validation (e.g. `form.validate`) and applying changes to the data (e.g. `transaction`).  Going forward, I believe there are two primary epic issues that need crafting:
+
+1) Extract ActorStack validations
+2) Extract ActorStack transactions
+
+As we don't know how downstream adopters modify the stack, care must be taken to provide a clear forward path.

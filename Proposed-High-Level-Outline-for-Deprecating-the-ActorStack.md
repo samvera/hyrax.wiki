@@ -23,7 +23,7 @@ def create_work
 end
 ```
 
-For `ActiveFedora::Base` we build the `actor_environment`, analogue to Rack middleware’s `env`.  With that environment we tell the actor to perform a `create`.  The actor is responsible for both data validation and performing any other state changing processes.
+For `ActiveFedora::Base` we build the `actor_environment`, analogue to Rack middleware’s `env`.  With that environment we tell the actor to perform a `create`.  The actor is responsible for both data validation and performing a variety of side-effect producing processes to manipulate the state of the form attributes and the model.
 
 Multiple actors compose the stack (see `./app/services/hyrax/default_middleware_stack.rb`).  Each actor implements a `create` and `update` method that receives the `actor_environment`.
 

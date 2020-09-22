@@ -1,6 +1,6 @@
 The goal of this refactor is to remove the case logic around the `create_work` and `update_work` methods in the `Hyrax::WorksControllerBehavior` module.  Aspirationally, we would factor away the actor stack in favor of [change sets](https://github.com/samvera/valkyrie/wiki/ChangeSets-and-Dirty-Tracking) and [transactions](https://www.rubydoc.info/github/samvera/hyrax/Hyrax/Transactions/Transaction).
 
-Below is an example of the two logic paths, one for `ActiveFedora::Base` objects and one for everything else (e.g. `Valkyrie` objects).
+Below is an example of the two logic paths, one for `ActiveFedora::Base` objects and one Valkyrie` objects.
 
 ```ruby
 # See ./app/controllers/concerns/hyrax/works_controller_behavior.rb

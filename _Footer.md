@@ -1,1 +1,1 @@
-[Learn more about Hyrax!](http://hyr.ax/)
+[Learn more about Hyrax!](https://hyrax.samvera.org/)

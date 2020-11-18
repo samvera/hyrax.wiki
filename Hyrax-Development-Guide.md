@@ -352,23 +352,24 @@ The following steps need to be done in order to create a test app for Hyrax deve
 
 # Running Hyrax-based application in local VM
 
-These steps can be used to run a Hyrax-based application in a self-contained virtual machine, like VirtualBox, running a Linux OS like Ubuntu.
+These steps can be used to run a Hyrax-based application in a self-contained virtual machine, like [VirtualBox](https://www.virtualbox.org), running a Linux operating system like [Ubuntu](https://ubuntu.com).
 
-Get all of the Ubuntu packages needed for the Prerequisites:
+## Get all of the Ubuntu packages needed for the prerequisites:
 
 `apt install tomcat9 mysql-server mysql-client libsqlite3-dev redis imagemagick libreoffice ffmpeg default-jdk ruby rails nodejs build-essential patch ruby-dev zlib1g-dev liblzma-dev`
 
-Generate the Hyrax application:
+## Generate the Hyrax application:
 
 `rails new my_app -m https://raw.githubusercontent.com/samvera/hyrax/v3.0.0-rc2/template.rb`
 
-Start Solr, Fedora, and Rails servers (solr_wrapper in one terminal, fcrepo_wrapper in another terminal, then puma command to start Rails in third terminal):
+## Start Solr, Fedora, and Rails servers (solr_wrapper in one terminal, fcrepo_wrapper in another terminal, then puma command to start Rails in third terminal):
 
 Run `solr_wrapper` command in new terminal window to start Solr
 
 _**Note:** If there is a problem starting Solr, inside `my_app` there might be a need to update the version of Solr that is run via solr_wrapper to 7.7.1 (a version known to work correctly with Hyrax). This can be done by uncommenting and modifying the version number for Solr in `config/solr_wrapper_test.yml`._
 
 Run `fcrepo_wrapper` command in separate terminal window to start Fedora
+
 Run rails app in yet another terminal window:  `puma -b tcp://0.0.0.0:3000`
 
 Hyrax should run at `[ip number]:3000` or `localhost:3000`

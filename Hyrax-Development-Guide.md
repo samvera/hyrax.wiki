@@ -20,6 +20,7 @@ The Hyrax Development Guide is for people who want to modify Hyrax itself. See t
 * [Install problems](#install-problems)
 * [Change validation behavior](#change-validation-behavior)
 * [Quick Start for Hyrax development](#quick-start-for-hyrax-development)
+* [Running Hyrax\-based application in local VM](#running-hyrax-based-application-in-local-vm
 * [Regenerating the README TOC](#regenerating-the-readme-toc)
 
 # Grab an issue
@@ -362,7 +363,9 @@ These steps can be used to run a Hyrax-based application in a self-contained vir
 
 `rails new my_app -m https://raw.githubusercontent.com/samvera/hyrax/v3.0.0-rc2/template.rb`
 
-## Start Solr, Fedora, and Rails servers (solr_wrapper in one terminal, fcrepo_wrapper in another terminal, then puma command to start Rails in third terminal):
+## Start Solr, Fedora, and Rails servers: 
+
+This runs solr_wrapper in one terminal, fcrepo_wrapper in another terminal, and the puma command starts Rails in a third terminal.
 
 Run `solr_wrapper` command in new terminal window to start Solr
 

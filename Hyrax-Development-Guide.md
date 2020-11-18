@@ -20,7 +20,7 @@ The Hyrax Development Guide is for people who want to modify Hyrax itself. See t
 * [Install problems](#install-problems)
 * [Change validation behavior](#change-validation-behavior)
 * [Quick Start for Hyrax development](#quick-start-for-hyrax-development)
-* [Running Hyrax\-based application in local VM](#running-hyrax-based-application-in-local-vm
+* [Running Hyrax\-based application in local VM](#running-hyrax-based-application-in-local-vm)
 * [Regenerating the README TOC](#regenerating-the-readme-toc)
 
 # Grab an issue

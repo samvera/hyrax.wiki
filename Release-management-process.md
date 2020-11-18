@@ -1,4 +1,4 @@
-1. Does the release require QA, usability testing, or an accessibility audit? Schedule that to happen before cutting the final release if needed. Work with [Julie Rudder](https://github.com/julesies) (Hyrax testing facilitator) to set up quality assurance testing and accessibility audits.
+1. Does the release require QA, usability testing, or an accessibility audit? Schedule that to happen before cutting the final release if needed. Work with the [Hyrax Product Owner](https://wiki.lyrasis.org/display/samvera/Hyrax+Maintenance+Working+Group) to set up quality assurance testing and accessibility audits.
 1. [Update all available translations](https://github.com/samvera/hyrax/wiki/Translations-(internationalization)#update-translations) to ensure internationalization is consistent across languages.
 1. Bump the version number in [version.rb](https://github.com/samvera/hyrax/blob/master/lib/hyrax/version.rb) to a [SemVer](http://semver.org/)-appropriate version; feel free to consult others (via Slack, samvera-tech, or a Samvera Tech call) if you're not sure what version to choose.
 1. Modify [the README](https://github.com/samvera/hyrax/blob/master/README.md) **and** [the install template](https://github.com/samvera/hyrax/blob/master/template.rb) to replace all instances of the past version with the new version.
@@ -21,4 +21,4 @@ Then try again.
 
 ## Help
 
-Ask [Tom Johnson](https://github.com/no-reply) (Hyrax tech lead) if you need help with, or have questions about, any of the steps in the release management process.
+Ask [tamsin johnson](https://github.com/no-reply) (Hyrax tech lead) if you need help with, or have questions about, any of the steps in the release management process.

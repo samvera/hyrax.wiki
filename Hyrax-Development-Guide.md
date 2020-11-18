@@ -350,6 +350,29 @@ The following steps need to be done in order to create a test app for Hyrax deve
 1. [Create default administrative set](https://github.com/projecthydra-labs/hyrax#create-default-administrative-set) and [Load workflows](https://github.com/projecthydra-labs/hyrax#load-workflows) with `rake hyrax:default_admin_set:create`
 1. OPTIONAL: [Generate a work type](https://github.com/projecthydra-labs/hyrax#generate-a-work-type) with `rails generate hyrax:work Work` (Replace Work with the name of your work type.  Note: There are sample work types created in the test app, so this is not required.)
 
+# Running Hyrax-based application in local VM
+
+These steps can be used to run a Hyrax-based application in a self-contained virtual machine, like VirtualBox, running a Linux OS like Ubuntu.
+
+Get all of the Ubuntu packages needed for the Prerequisites:
+
+`apt install tomcat9 mysql-server mysql-client libsqlite3-dev redis imagemagick libreoffice ffmpeg default-jdk ruby rails nodejs build-essential patch ruby-dev zlib1g-dev liblzma-dev`
+
+Generate the Hyrax application:
+
+`rails new my_app -m https://raw.githubusercontent.com/samvera/hyrax/v3.0.0-rc2/template.rb`
+
+Start Solr, Fedora, and Rails servers (solr_wrapper in one terminal, fcrepo_wrapper in another terminal, then puma command to start Rails in third terminal):
+
+Run `solr_wrapper` command in new terminal window to start Solr
+
+_**Note:** If there is a problem starting Solr, inside `my_app` there might be a need to update the version of Solr that is run via solr_wrapper to 7.7.1 (a version known to work correctly with Hyrax). This can be done by uncommenting and modifying the version number for Solr in `config/solr_wrapper_test.yml`._
+
+Run `fcrepo_wrapper` command in separate terminal window to start Fedora
+Run rails app in yet another terminal window:  `puma -b tcp://0.0.0.0:3000`
+
+Hyrax should run at `[ip number]:3000` or `localhost:3000`
+
 # Regenerating the README TOC
 
 [Install the gh-md-toc tool](https://github.com/ekalinin/github-markdown-toc/blob/master/README.md#installation), then ensure your README changes are up on GitHub, and then run:

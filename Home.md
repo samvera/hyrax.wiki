@@ -1,4 +1,4 @@
-Welcome to the Hyrax wiki! This wiki gathers documentation as the community tries things and learns what works. There is useful knowledge and history but please keep in mind that information here can age quickly. Refer to the [README.md](https://github.com/samvera/hyrax) for the best updated guidance we have to offer.
+Welcome to the Hyrax wiki! This wiki gathers documentation as the community tries things and learns what works. It contains useful knowledge and history but please keep in mind that information here can age quickly. Refer to the [README.md](https://github.com/samvera/hyrax) for the best updated guidance we have to offer.
 
 # Guides
 

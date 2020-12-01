@@ -363,6 +363,8 @@ These steps can be used to run a Hyrax-based application in a self-contained vir
 
 `rails new my_app -m https://raw.githubusercontent.com/samvera/hyrax/v3.0.0-rc2/template.rb`
 
+`cd my_app` and then [create the test app](#generate-test-app) with `rake engine_cart:generate`
+
 ## Start Solr, Fedora, and Rails servers: 
 
 This runs solr_wrapper in one terminal, fcrepo_wrapper in another terminal, and the puma command starts Rails in a third terminal.

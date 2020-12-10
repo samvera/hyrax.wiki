@@ -1,5 +1,19 @@
-Beginning in 3.0.0, Hyrax supports a topic-based event bus using [`dry-events`](https://dry-rb.org/gems/dry-events/0.2/). The key point of reference for the implementation of this system is [`Hyrax::Publisher`](https://www.rubydoc.info/github/samvera/hyrax/Hyrax/Publisher). 
+Beginning in 3.0.0, Hyrax supports a topic-based event bus using [`dry-events`](https://dry-rb.org/gems/dry-events/0.2/). This interface seeks to provide a single system for supporting event-driven behavior in Hyrax and dependent applications.
 
+Whenever Hyrax performs one of the actions associated with a named event, it promises to push an event to the Publisher with a payload. The event payloads are specific to each event type/topic, but usually contain the object acted on and the user responsible for triggering the event. Applications can subscribe Listeners which will be triggered and passed the event and payload whenever an event is published. Likewise, applications can (and should) publish events to trigger Hyrax's listeners.
+
+The key point of reference for the implementation of this system is [`Hyrax::Publisher`](https://www.rubydoc.info/github/samvera/hyrax/Hyrax/Publisher).
+
+    'batch.created'
+    'file.set.audited'
+    'file.set.attached'
+    'file.set.url.imported'
+    'file.set.restored'
+    'object.deleted'
+    'object.failed_deposit'
+    'object.deposited'
+    'object.acl.updated'
+    'object.metadata.updated'
 
 ### Replacing `Hyrax::Callbacks`
 

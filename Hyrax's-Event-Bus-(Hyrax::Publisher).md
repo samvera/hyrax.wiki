@@ -1,8 +1,8 @@
-Beginning in 3.0.0, Hyrax supports a topic-based event bus using [`dry-events`](https://dry-rb.org/gems/dry-events/0.2/). This interface seeks to provide a single system for supporting event-driven behavior in Hyrax and dependent applications.
+Beginning in 3.0.0, Hyrax supports a topic-based event bus using [`dry-events`](https://dry-rb.org/gems/dry-events/0.2/). This interface seeks to provide a single integration point for event-driven behavior in Hyrax and dependent applications.
 
 Whenever Hyrax performs one of the actions associated with a named event, it promises to push an event to the Publisher with a payload. The event payloads are specific to each event type/topic, but usually contain the object acted on and the user responsible for triggering the event. Applications can subscribe Listeners which will be triggered and passed the event and payload whenever an event is published. Likewise, applications can (and should) publish events to trigger Hyrax's listeners.
 
-Listeners can perform any kind of action in response to published events. 
+Listeners can perform any kind of action in response to published events, from critical behavior like triggering workflow state changes and updating indexes to administrative/informational tasks like logging or data collection for analytics. These kinds of tasks are hard to do consistently when many peices of code across multiple gems may perform the same action. By providing a unified and documented interface, we hope to shift the burden for this from Hyrax applications to the engine itself.
 
 The key point of reference for the implementation of this system is [`Hyrax::Publisher`](https://www.rubydoc.info/github/samvera/hyrax/Hyrax/Publisher).
 
@@ -17,11 +17,13 @@ The topics (aka 'channels' or 'event types') Hyrax supports are:
 | 'file.set.attached' | | 3.0.0 |
 | 'file.set.url.imported' | | 3.0.0 |
 | 'file.set.restored' | | 3.0.0 |
-|'object.deleted' | | 3.0.0 |
+| 'object.deleted' | | 3.0.0 |
 | 'object.failed_deposit' | | 3.0.0 |
 | 'object.deposited' | | 3.0.0 |
 | 'object.acl.updated' | | 3.0.0 |
 | 'object.metadata.updated' | | 3.0.0 |
+
+We expect this list to grow over time, but we're also taking care to keep the maintenance burden small. Please be in touch about application-side needs.
 
 ### Replacing `Hyrax::Callbacks`
 

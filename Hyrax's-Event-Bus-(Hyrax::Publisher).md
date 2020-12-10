@@ -6,16 +6,20 @@ The key point of reference for the implementation of this system is [`Hyrax::Pub
 
 #### Topics
 
-    'batch.created'
-    'file.set.audited'
-    'file.set.attached'
-    'file.set.url.imported'
-    'file.set.restored'
-    'object.deleted'
-    'object.failed_deposit'
-    'object.deposited'
-    'object.acl.updated'
-    'object.metadata.updated'
+The topics (aka 'channels' or 'event types') Hyrax supports are:
+
+| Topic                         | Payload | Added |
+|-------------------------------|---------|-------|
+| 'batch.created' |  |  3.0.0 |
+| 'file.set.audited' | | 3.0.0 |
+| 'file.set.attached' | | 3.0.0 |
+| 'file.set.url.imported' | | 3.0.0 |
+| 'file.set.restored' | | 3.0.0 |
+|'object.deleted' | | 3.0.0 |
+| 'object.failed_deposit' | | 3.0.0 |
+| 'object.deposited' | | 3.0.0 |
+| 'object.acl.updated' | | 3.0.0 |
+| 'object.metadata.updated' | | 3.0.0 |
 
 ### Replacing `Hyrax::Callbacks`
 

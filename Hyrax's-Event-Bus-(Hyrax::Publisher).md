@@ -2,6 +2,8 @@ Beginning in 3.0.0, Hyrax supports a topic-based event bus using [`dry-events`](
 
 Whenever Hyrax performs one of the actions associated with a named event, it promises to push an event to the Publisher with a payload. The event payloads are specific to each event type/topic, but usually contain the object acted on and the user responsible for triggering the event. Applications can subscribe Listeners which will be triggered and passed the event and payload whenever an event is published. Likewise, applications can (and should) publish events to trigger Hyrax's listeners.
 
+Listeners can perform any kind of action in response to published events. 
+
 The key point of reference for the implementation of this system is [`Hyrax::Publisher`](https://www.rubydoc.info/github/samvera/hyrax/Hyrax/Publisher).
 
 #### Topics

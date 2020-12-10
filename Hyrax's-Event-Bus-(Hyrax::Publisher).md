@@ -1,4 +1,4 @@
-Beginning in 3.0.0, Hyrax supports a topic-based event bus using [`dry-events`](https://dry-rb.org/gems/dry-events/0.2/).
+Beginning in 3.0.0, Hyrax supports a topic-based event bus using [`dry-events`](https://dry-rb.org/gems/dry-events/0.2/). The key point of reference for the implementation of this system is [`Hyrax::Publisher`](https://www.rubydoc.info/github/samvera/hyrax/Hyrax/Publisher). 
 
 
 ### Replacing `Hyrax::Callbacks`

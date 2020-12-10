@@ -4,6 +4,8 @@ Whenever Hyrax performs one of the actions associated with a named event, it pro
 
 The key point of reference for the implementation of this system is [`Hyrax::Publisher`](https://www.rubydoc.info/github/samvera/hyrax/Hyrax/Publisher).
 
+#### Topics
+
     'batch.created'
     'file.set.audited'
     'file.set.attached'

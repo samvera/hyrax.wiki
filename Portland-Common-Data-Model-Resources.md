@@ -4,7 +4,7 @@ A list of resources related to the Portland Common Data Model (PDCM) and its imp
 
 * Initial diagram of the [Hyrax PCDM Initial Implementation Model](https://docs.google.com/drawings/d/1uTbg0FPQDoa2zN6p1I37m-M3CFnlx85Mp9CEyRw-rf4). An updated version of this diagram is now [here](https://docs.google.com/drawings/d/1-NkkRPpGpZGoTimEpYTaGM1uUPRaT0SamuWDITvtG_8/edit)
 
-* Lynette's initial wireframes: https://wiki.duraspace.org/display/hydra/Hyrax+Sprint+UI+Design
+* Lynette's initial wireframes: https://wiki.duraspace.org/display/hydra/Hyrax+Sprint+UI+Design (_broken link -- page no longer available_)
 
 * Lynette's notes on [GenericWork - GenericFile Model, Design, and Implementation Discussions](https://wiki.duraspace.org/display/FF/GenericWork+-+GenericFile+Model%2C+Design%2C+and+Implementation+Discussions)
 

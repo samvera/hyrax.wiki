@@ -109,6 +109,11 @@ docker-compose run postgres bash
 When done, use `<CTRL><C>` to exit the connection to the container.
 
 ***
+### How do I run tests?
+
+TBD
+
+***
 ### How can I tell if all the containers are running?
 
 _NOTE: hyrax_3_0_db_migrate_1 and hyrax_3_0_sidekiq_1 will show EXITED (0).  These are used for initial migration and then stop._

@@ -63,7 +63,7 @@ docker compose down
 ```
 
 ***
-How can I test Hyrax in my browser?
+### How can I test Hyrax in my browser?
 
 http://localhost:3000
 

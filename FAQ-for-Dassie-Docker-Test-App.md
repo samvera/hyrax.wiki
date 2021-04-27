@@ -218,14 +218,4 @@ docker system prune
 Perform the steps in [How do I start the test app?](#how-do-i-start-the-test-app) to start fresh.
 
 ***
-### How do I connect to the database?
 
-Execute the following to connect to the container hosting the database.  Once connected you use the postgres CLI to explore the database.
-
-```
-docker-compose run postgres bash
-```
-
-When done, use `<CTRL><C>` to exit the connection to the container.
-
-***

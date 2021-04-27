@@ -102,11 +102,13 @@ docker compose logs app
 
 OR
 ```
-docker-compose run app bash
+docker-compose run app sh
 cd /app/samvera/hyrax-webapp/logs
 ```
 
 View `development.log` using your preferred line command.
+
+Use <CTRL><C> to exit.
 
 _NOTE: The path for the webapp is defined as the [WORKDIR in Dockerfile](https://github.com/samvera/hyrax/blob/v3.0.1/Dockerfile#L26)._
 

@@ -15,8 +15,7 @@ Hyrax in the Browser:
 Testing and Debugging Hyrax:
 * [How do I set a breakpoint in the application?](#how-do-i-set-a-breakpoint-in-the-application)
 * [How can I view the application log?](#how-can-i-view-the-application-log)
-* [How do I connect to the application container?](#how-do-i-connect-to-the-application-container)
-* [How do I connect to the database?](#how-do-i-connect-to-the-database)
+* [How do I connect to the application container, database, solr, and other services?](#how-do-i-connect-to-the-application-container-database-solr-and-other-services)
 * [How do I run tests?](#how-do-i-run-tests)
 
 Debugging Docker:
@@ -90,23 +89,26 @@ TBD
 ***
 ### How can I view the application log?
 
-TBD
+**Docker Dashboard**
+
+* click `Containers / Apps` in left side menu
+* click the arrow to the left of hyrax_3_0 to expand it to see the services
+* click on `hyrax_3_0_app_1` and the log will be displayed
+
+```
+docker-compose run _SERVICE_NAME_ bash
+```
+
 
 *** 
-### How do I connect to the application container?
+### How do I connect to the application container, database, solr, and other services?
 
-TBD
-
-***
-### How do I connect to the database?
-
-Execute the following to connect to the container hosting the database.  Once connected you use the postgres CLI to explore the database.
+The general command for connecting to any of the services is the following, substituting the service name for _SERVICE_NAME_.  Service names are configured in docker-compose.yml (e.g. app, postgres, solr, etc.) 
 
 ```
-docker-compose run postgres bash
+docker-compose run _SERVICE_NAME_ bash
 ```
-
-When done, use `<CTRL><C>` to exit the connection to the container.
+This connects to the service with bash.  You can execute any CLI command to explore aspects of the service.  Example, you can explore the database using postgres CLI commands.
 
 ***
 ### How do I run tests?
@@ -133,7 +135,9 @@ docker-compose ps
 ### How can I view the logs for a container?
 
 **In Docker Desktop:**
-Go to Containers/Apps (left side menu) expand `hyrax_3_0` (main content area).  This will list all the containers and show the state of each.
+* click `Containers / Apps` in left side menu
+* click the arrow to the left of hyrax_3_0 to expand it to see the services
+* click on a service in the list and the log for that service will be displayed
 
 ***
 ### What to try if the test app doesn't fully start?

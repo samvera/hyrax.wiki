@@ -14,8 +14,9 @@ Hyrax in the Browser:
 
 Testing and Debugging Hyrax:
 * [How do I set a breakpoint in the application?](#how-do-i-set-a-breakpoint-in-the-application)
+* [How can I explore the application code?](#how-can-i-explore-the-application-code)
 * [How can I view the application log?](#how-can-i-view-the-application-log)
-* [How do I connect to the application container, database, solr, and other services?](#how-do-i-connect-to-the-application-container-database-solr-and-other-services)
+* [How can I explore the database?](#how-can-i-explore-the-database)
 * [How do I run tests?](#how-do-i-run-tests)
 
 Debugging Docker:
@@ -87,6 +88,18 @@ There are two predefined basic users:
 TBD
 
 ***
+### How can I explore the application code?
+
+Start a sh shell on the app service using:
+```
+docker-compose run app sh
+```
+
+_NOTE: The command automatically puts you in the [WORKDIR defined in Dockerfile](https://github.com/samvera/hyrax/blob/v3.0.1/Dockerfile#L26) (e.g. `/app/samvera/hyrax-webapp`)._
+
+Type `exit` to end the sh shell when done.
+
+***
 ### How can I view the application log?
 
 **Docker Dashboard**
@@ -101,26 +114,30 @@ docker compose logs app
 ```
 
 OR
+
+[Start a sh shell on the app service](#how-can-i-explore-the-application-code) and explore `logs/development.log` there.
+
+***
+### How can I explore the database?
+
+Start a bash shell on the database service using:
 ```
-docker-compose run app sh
-cd logs
+docker-compose run postgres bash
 ```
 
-View `development.log` using your preferred line command.
-
-Use <CTRL><C> to exit.
-
-_NOTE: The command automatically puts you in the [WORKDIR defined in Dockerfile](https://github.com/samvera/hyrax/blob/v3.0.1/Dockerfile#L26) (e.g. `/app/samvera/hyrax-webapp`)._
-
-*** 
-### How do I connect to the application container, database, solr, and other services?
-
-The general command for connecting to any of the services is the following, substituting the service name for _SERVICE_NAME_.  Service names are configured in docker-compose.yml (e.g. app, postgres, solr, etc.) 
-
+In the bash shell, start the postgres CLI using:
 ```
-docker-compose run _SERVICE_NAME_ bash
+psql -h postgres -U hyrax_user -d hyrax
 ```
-This connects to the service with bash.  You can execute any CLI command to explore aspects of the service.  Example, you can explore the database using postgres CLI commands.
+
+_NOTE: If this command doesn't work, look at `docker-compose.yml` to see if postgres configuration has changed._
+
+Quit postgres with:
+```
+\q
+```
+
+Type `exit` to end the bash shell when done.
 
 ***
 ### How do I run tests?

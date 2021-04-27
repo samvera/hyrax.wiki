@@ -29,7 +29,7 @@ Debugging Docker:
 ### What are the prerequisites?
 
 **For Mac & Windows:**
-* (recommended) For Mac & Windows, installing [Docker Desktop](https://docs.docker.com/desktop/) will install the required Docker Engine and Docker Compose.  It provides a Dashboard UI where you can view the state of each container, view of logs for each container, start/restart/stop each container, and more.  Installing this will install the required Docker Engine with CLI client and Docker Compose.  You can install these individually.  See the links below for other systems.
+* (recommended) For Mac & Windows, installing [Docker Desktop](https://docs.docker.com/desktop/) will install the required Docker Engine and Docker Compose.  It provides a Dashboard UI where you can view the state of each container, view of logs for each container, start/restart/stop each container, and more.  You can install Docker Engine and Docker Compose individually if you prefer.  See the links below for other systems.
 
 **For other systems:**
 * (required) Install [Docker Engine with CLI client](https://docs.docker.com/engine/install/)

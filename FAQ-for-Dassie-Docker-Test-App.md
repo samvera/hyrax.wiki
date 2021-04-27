@@ -1,12 +1,25 @@
 # Frequently Asked Questions
 
+Prerequisites:
 * [What are the prerequisites?](#what-are-the-prerequisites)
+
+Start/Stop Hyrax:
 * [How do I start the test app?](#how-do-i-start-the-test-app)
 * [How do I stop the test app?](#how-do-i-stop-the-test-app)
+
+Hyrax in the Browser:
+* [How can I access Hyrax in my browser?](#how-can-i-access-hyrax-in-my-browser)
+* [How can I log in as an admin user?](#how-can-i-log-in-as-an-admin-user)
+* [How can I log in as a contributing user?](#how-can-i-log-in-as-a-contributing-user)
+
+Testing and Debugging Hyrax:
+* [How do I connect to the database?](#how-do-i-connect-to-the-database)
+* [How can I view the application log?](#how-can-i-view-the-application-log)
+
+Debugging Docker:
 * [How can I tell if all the containers are running?](#how-can-i-tell-if-all-the-containers-are-running)
 * [How can I view the logs for a container?](#how-can-i-view-the-logs-for-a-container)
 * [What to try if the test app doesn't fully start?](#what-to-try-if-the-test-app-doesnt-fully-start)
-* [How do I connect to the database?](#how-do-i-connect-to-the-database)
 
 
 ***
@@ -45,6 +58,42 @@ To stop the services defined in docker-compose.yml, execute the following from t
 ```
 docker compose down
 ```
+
+***
+How can I test Hyrax in my browser?
+
+http://localhost:3000
+
+***
+### How can I log in as an admin user?
+
+There is a predefined admin user: 
+* username: admin@example.com
+* password: _defined in `.dassie/db/seeds.rb`
+
+***
+### How can I log in as a basic user?
+
+There are two predefined basic users: 
+* username: basic_user@example.com
+* username: another_user@example.com
+* password: _defined in `.dassie/db/seeds.rb`
+
+***
+### How do I connect to the database?
+
+Execute the following to connect to the container hosting the database.  Once connected you use the postgres CLI to explore the database.
+
+```
+docker-compose run postgres bash
+```
+
+When done, use `<CTRL><C>` to exit the connection to the container.
+
+***
+### How can I view the application log?
+
+
 
 ***
 ### How can I tell if all the containers are running?

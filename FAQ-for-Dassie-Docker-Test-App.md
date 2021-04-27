@@ -95,10 +95,20 @@ TBD
 * click the arrow to the left of hyrax_3_0 to expand it to see the services
 * click on `hyrax_3_0_app_1` and the log will be displayed
 
+**Through Command Line**
 ```
-docker-compose run _SERVICE_NAME_ bash
+docker compose logs app
 ```
 
+OR
+```
+docker-compose run app bash
+cd /app/samvera/hyrax-webapp/logs
+```
+
+View `development.log` using your preferred line command.
+
+_NOTE: The path for the webapp is defined as the [WORKDIR in Dockerfile](https://github.com/samvera/hyrax/blob/v3.0.1/Dockerfile#L26)._
 
 *** 
 ### How do I connect to the application container, database, solr, and other services?

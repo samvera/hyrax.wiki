@@ -1,0 +1,91 @@
+# Frequently Asked Questions
+
+* [What are the prerequisites?](#what-are-the-prerequisites)
+* [How do I start the test app?](#how-do-i-start-the-test-app)
+* [How do I stop the test app?](#how-do-i-stop-the-test-app)
+* [How can I tell if all the containers are running?](#how-can-i-tell-if-all-the-containers-are-running)
+* [How can I view the logs for a container?](#how-can-i-view-the-logs-for-a-container)
+* [What to try if the test app doesn't fully start?](#what-to-try-if-the-test-app-doesnt-fully-start)
+* [How do I connect to the database?](#how-do-i-connect-to-the-database)
+
+### What are the prerequisites?
+
+**For Mac & Windows:**
+* (recommended) For Mac & Windows, installing [Docker Desktop](https://docs.docker.com/desktop/) will install the required Docker Engine and Docker Compose.  It provides a Dashboard UI where you can view the state of each container, view of logs for each container, start/restart/stop each container, and more.  Installing this will install the required Docker Engine with CLI client and Docker Compose.  You can install these individually.  See the links below for other systems.
+
+**For other systems:**
+* (required) Install [Docker Engine with CLI client](https://docs.docker.com/engine/install/)
+* (required) Install [Docker Compose](https://docs.docker.com/compose/install/)
+
+**All systems:**
+* (required) Clone [hyrax](https://github.com/samvera/hyrax) from GitHub.
+
+### How do I start the test app?
+
+The images must be built first.  This is done the first time you use a container and again if major changes are made and you want to update the container.  To do this, execute the following from the root of the hyrax app...
+
+```
+docker compose build
+```
+
+To start the services defined in docker-compose.yml, execute the following from the root of the hyrax app...
+
+```
+docker compose up
+```
+
+### How do I stop the test app?
+
+To stop the services defined in docker-compose.yml, execute the following from the root of the hyrax app...
+
+```
+docker compose down
+```
+
+### How can I tell if all the containers are running?
+
+_NOTE: hyrax_3_0_db_migrate_1 and hyrax_3_0_sidekiq_1 will show EXITED (0).  These are used for initial migration and then stop._
+
+**In Docker Desktop:**
+* Go to Containers/Apps (left side menu) 
+* expand `hyrax_3_0` (main content area) - This lists all the containers and their state (e.g. RUNNING, EXITED)
+
+**Using the Command Line**
+The following command will list all containers started as services by docker compose.  It will list the state of each service (e.g. Up, Exit).
+
+```
+docker-compose ps
+```
+
+### How can I view the logs for a container?
+
+**In Docker Desktop:**
+Go to Containers/Apps (left side menu) expand `hyrax_3_0` (main content area).  This will list all the containers and show the state of each.
+
+### What to try if the test app doesn't fully start?
+
+Sometimes all the various containers and services do not fully start and connections between containers fail.  If this happens, you can try the following in increasing levels of time required for the step to complete.  You may not need to do all of this to make your system happy again.
+
+_NOTE: The following lists commands to execute in the terminal from the root of hyrax.  There are ways to do most of this through Docker Desktop that are not described here._
+
+**restart docker compose**
+```
+docker compose down
+docker compose up
+```
+
+**prune containers**
+If all your containers were created by docker compose, then there won't be any running after executing the `down` command.  But if you use docker for other projects, there may be some hanging around that you don't need.  _NOTE: This will delete all container, so exercise some caution._
+```
+docker compose down
+docker
+
+### How do I connect to the database?
+
+Execute the following to connect to the container hosting the database.  Once connected you use the postgres CLI to explore the database.
+
+```
+docker-compose run postgres bash
+```
+
+When done, use `<CTRL><C>` to exit the connection to the container.

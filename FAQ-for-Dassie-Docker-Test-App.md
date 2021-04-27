@@ -73,6 +73,13 @@ Go to Containers/Apps (left side menu) expand `hyrax_3_0` (main content area).  
 
 Sometimes all the various containers and services do not fully start and connections between containers fail.  If this happens, you can try the following in increasing levels of time required for the step to complete.  You may not need to do all of this to make your system happy again.
 
+Generally, after trying each step, start the services back up and see if the problem is fixed.
+
+After each step, start services with:
+```
+docker compose up
+```
+
 _NOTE: The following lists commands to execute in the terminal from the root of hyrax.  There are ways to do most of this through Docker Desktop that are not described here._
 
 **restart docker compose**
@@ -87,14 +94,61 @@ Easiest way is through the Docker Desktop Dashboard.
 * Click the troubleshooting bug in the banner bar of the Desktop app.
 * Click `Restart` button next to Restart Docker Desktop.
 
-**prune containers**
-If all your containers were created by docker compose, then there won't be any running after executing the `down` command.  But if you use docker for other projects, there may be some hanging around that you don't need.  
+Most of the time, this is sufficient to get things working again.
 
-_NOTE: This will delete all containers for all projects, so exercise some caution._
+**prune containers**
+
+If all your containers were created by docker compose for hyrax, then there won't be any running after executing the `docker compose down` command.  But if you use docker for other projects, there may be some hanging around that you don't need.  
+
+_NOTE: This will delete all stopped containers for all projects, so exercise some caution._
 ```
 docker compose down
 docker container prune
 ```
+
+**remove images**
+
+List images:
+```
+docker image ls
+```
+
+This will list all images.  If a container does not start, you can remove the image for that container.  Copy the image ID from the listing and use it in place of _IMAGE_ID_ in the following command.
+
+```
+docker image remove _IMAGE_ID_ .
+```
+
+If the image is a public image from Docker Hub, then it will be downloaded again when you run `docker compose up`.  If you needed to remove the image for the Hyrax app, then you will need to rebuild the image first using `docker compose build`.
+
+**Remove Networks**
+
+WARNING! This will remove:
+- all stopped containers
+- all networks not used by at least one container
+- all dangling images
+- all dangling build cache
+
+```
+docker compose down
+docker system prune
+```
+
+**Last Resort - kill everything**
+
+WARNING! This is a last resort.  
+- Pruning docker volumes will reset all data that generally is persisted when taking the system down and back up.  
+- Pruning images will require all images to be down loaded or rebuilt which is time consuming.
+
+```
+docker compose down
+docker container prune
+docker volume prune
+docker image prune -a 
+docker system prune
+```
+
+Perform the steps in [How do I start the test app?](#how-do-i-start-the-test-app) to start fresh.
 
 ***
 ### How do I connect to the database?

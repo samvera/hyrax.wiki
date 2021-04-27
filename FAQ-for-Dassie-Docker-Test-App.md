@@ -14,8 +14,8 @@ Hyrax in the Browser:
 
 Testing and Debugging Hyrax:
 * [How do I set a breakpoint in the application?](#how-do-i-set-a-breakpoint-in-the-application)
-* [How do I connect to the application container?](#how-do-i-connect-to-the-application-container)
 * [How can I view the application log?](#how-can-i-view-the-application-log)
+* [How do I connect to the application container?](#how-do-i-connect-to-the-application-container)
 * [How do I connect to the database?](#how-do-i-connect-to-the-database)
 * [How do I run tests?](#how-do-i-run-tests)
 
@@ -87,13 +87,13 @@ There are two predefined basic users:
 
 TBD
 
-*** 
-### How do I connect to the application container?
+***
+### How can I view the application log?
 
 TBD
 
-***
-### How can I view the application log?
+*** 
+### How do I connect to the application container?
 
 TBD
 

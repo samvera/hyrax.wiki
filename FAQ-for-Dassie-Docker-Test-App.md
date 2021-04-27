@@ -158,9 +158,9 @@ where, `spec/path/to/spec.rb` is a path like `spec/controllers/hyrax/dashboard_c
 **Run one test in a spec file**
 
 ```
-docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec spec/path/to/spec.rb:23"
+docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec spec/path/to/spec.rb:18"
 ```
-where, `spec/path/to/spec.rb` is a path like `spec/controllers/hyrax/dashboard_controller_spec.rb` and 23 is the first line number of the test you want to run.
+where, `spec/path/to/spec.rb` is a path like `spec/controllers/hyrax/dashboard_controller_spec.rb` and 18 is the first line number of the test you want to run.
 
 ***
 ### How can I tell if all the containers are running?

@@ -13,8 +13,11 @@ Hyrax in the Browser:
 * [How can I log in as a contributing user?](#how-can-i-log-in-as-a-contributing-user)
 
 Testing and Debugging Hyrax:
-* [How do I connect to the database?](#how-do-i-connect-to-the-database)
+* [How do I set a breakpoint in the application?](#how-do-i-set-a-breakpoint-in-the-application)
+* [How do I connect to the application container?](#how-do-i-connect-to-the-application-container)
 * [How can I view the application log?](#how-can-i-view-the-application-log)
+* [How do I connect to the database?](#how-do-i-connect-to-the-database)
+* [How do I run tests?](#how-do-i-run-tests)
 
 Debugging Docker:
 * [How can I tell if all the containers are running?](#how-can-i-tell-if-all-the-containers-are-running)
@@ -79,6 +82,21 @@ There are two predefined basic users:
 * username: another_user@example.com
 * password: _defined in `.dassie/db/seeds.rb`
 
+*** 
+### How do I set a breakpoint in the application?
+
+TBD
+
+*** 
+### How do I connect to the application container?
+
+TBD
+
+***
+### How can I view the application log?
+
+TBD
+
 ***
 ### How do I connect to the database?
 
@@ -89,11 +107,6 @@ docker-compose run postgres bash
 ```
 
 When done, use `<CTRL><C>` to exit the connection to the container.
-
-***
-### How can I view the application log?
-
-
 
 ***
 ### How can I tell if all the containers are running?

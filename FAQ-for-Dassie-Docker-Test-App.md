@@ -71,15 +71,15 @@ http://localhost:3000
 ### How can I log in as an admin user?
 
 There is a predefined admin user: 
-* username: admin@example.com
+* username: `admin@example.com`
 * password: _defined in `.dassie/db/seeds.rb`
 
 ***
 ### How can I log in as a basic user?
 
 There are two predefined basic users: 
-* username: basic_user@example.com
-* username: another_user@example.com
+* username: `basic_user@example.com`
+* username: `another_user@example.com`
 * password: _defined in `.dassie/db/seeds.rb`
 
 *** 

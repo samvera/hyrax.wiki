@@ -10,7 +10,7 @@ Start/Stop Hyrax:
 Hyrax in the Browser:
 * [How can I access Hyrax in my browser?](#how-can-i-access-hyrax-in-my-browser)
 * [How can I log in as an admin user?](#how-can-i-log-in-as-an-admin-user)
-* [How can I log in as a contributing user?](#how-can-i-log-in-as-a-contributing-user)
+* [How can I log in as a basic user?](#how-can-i-log-in-as-a-basic-user)
 
 Testing and Debugging Hyrax:
 * [How do I set a breakpoint in the application?](#how-do-i-set-a-breakpoint-in-the-application)

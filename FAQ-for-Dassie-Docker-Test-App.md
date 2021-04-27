@@ -103,14 +103,14 @@ docker compose logs app
 OR
 ```
 docker-compose run app sh
-cd /app/samvera/hyrax-webapp/logs
+cd logs
 ```
 
 View `development.log` using your preferred line command.
 
 Use <CTRL><C> to exit.
 
-_NOTE: The path for the webapp is defined as the [WORKDIR in Dockerfile](https://github.com/samvera/hyrax/blob/v3.0.1/Dockerfile#L26)._
+_NOTE: The command automatically puts you in the [WORKDIR defined in Dockerfile](https://github.com/samvera/hyrax/blob/v3.0.1/Dockerfile#L26) (e.g. `/app/samvera/hyrax-webapp`)._
 
 *** 
 ### How do I connect to the application container, database, solr, and other services?

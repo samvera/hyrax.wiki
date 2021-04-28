@@ -24,7 +24,7 @@ Debugging Docker:
 * [How can I tell if all the containers are running?](#how-can-i-tell-if-all-the-containers-are-running)
 * [How can I view the logs for a container?](#how-can-i-view-the-logs-for-a-container)
 * [What to try if the test app doesn't fully start?](#what-to-try-if-the-test-app-doesnt-fully-start)
-
+* [Where can I find official Docker documentation?](#where-can-i-find-official-docker-documentation)
 
 ***
 ### What are the prerequisites?
@@ -86,7 +86,36 @@ There are two predefined basic users:
 *** 
 ### How do I set a breakpoint in the application?
 
-TBD
+Set breakpoints using `byebug` just as you usually would.
+
+**Attaching to the application container**
+
+* get the name of the application container
+  * list all containers with: `docker container ls -a`
+  * note the container id or name for the container with name like `hyrax_3_0_app_1`
+* attach to the application (assumes the container name is `hyrax_3_0_app_1`): `docker attach hyrax_3_0_app_1`
+
+TO DETACH: 
+
+* In the terminal window where you executed the attach command, type <CTRL><P> followed by <CTRL><Q>.
+
+_CAUTION: If you type <CTRL><C>, the container will be stopped which is generally undesirable._
+
+**Debugging in the browser**
+
+* Use the instructions above to attach to the application container.
+* When you run the application in the browser, output will now be displayed in the terminal window where the attach command was executed.  
+* Any byebug breakpoints set in the code will interrupt execution in this terminal.
+* When done, use the instructions above to detach from the application container.
+
+**Debugging in a test**
+
+* Use the instructions above to attach to the application container.
+* Run a test in a separate terminal window that will trigger a break point. See [How do I run tests?](#how-do-i-run-tests)
+* Any byebug breakpoints set in the code will interrupt execution in the terminal where you ran the test.  
+* When done, use the instructions above to detach from the application container.
+
+_NOTE: It will take a bit for any output from the test to be shown in the terminal where you ran the test.  Be patient, once the test starts running, there will be output._
 
 ***
 ### How can I explore the application code?
@@ -281,4 +310,11 @@ docker system prune
 Perform the steps in [How do I start the test app?](#how-do-i-start-the-test-app) to start fresh.
 
 ***
+### Where can I find official Docker documentation?
 
+* [Dockerfile reference](https://docs.docker.com/engine/reference/builder/)
+* [docker-compose.yml reference](https://docs.docker.com/engine/reference/builder/)
+* [docker CLI reference](https://docs.docker.com/engine/reference/commandline/cli/)
+* [docker-compose CLI reference](https://docs.docker.com/compose/reference/)
+
+***

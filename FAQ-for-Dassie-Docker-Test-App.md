@@ -147,6 +147,10 @@ docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec sp
 where, `spec/path/to/spec.rb` is a path like `spec/controllers/hyrax/dashboard_controller_spec.rb` and 18 is the first line number of the test you want to run.
 
 ***
+### How do I modify code in the docker container app?
+
+Simply make changes to the code on your localhost where you installed Hyrax using `git clone`.  The code in the container is synced to your local code.  Generally speaking, there is no need to stop and restart the container after making changes.  You might need to do this if you change initializers or other code that only runs at application start up.
+
 ***
 ### How can I explore the application code?
 
@@ -158,11 +162,6 @@ docker-compose run app sh
 _NOTE: The command automatically puts you in the [WORKDIR defined in Dockerfile](https://github.com/samvera/hyrax/blob/v3.0.1/Dockerfile#L26) (e.g. `/app/samvera/hyrax-webapp`)._
 
 Type `exit` to end the sh shell when done.
-
-***
-### How do I modify code in the docker container app?
-
-Simply make changes to the code on your localhost where you installed Hyrax using `git clone`.  The code in the container is synced to your local code.  Generally speaking, there is no need to stop and restart the container after making changes.  You might need to do this if you change initializers or other code that only runs at application start up.
 
 ***
 ### How can I view the application log?

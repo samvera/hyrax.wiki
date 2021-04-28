@@ -13,12 +13,12 @@ Hyrax in the Browser:
 * [How can I log in as a basic user?](#how-can-i-log-in-as-a-basic-user)
 
 Testing and Debugging Hyrax:
-* [How do I set a breakpoint in the application?](#how-do-i-set-a-breakpoint-in-the-application)
+* [How do I set a breakpoint?](#how-do-i-set-a-breakpoint)
+* [How do I run tests?](#how-do-i-run-tests)
 * [How can I explore the application code?](#how-can-i-explore-the-application-code)
 * [How can I view the application log?](#how-can-i-view-the-application-log)
 * [How can I explore the database?](#how-can-i-explore-the-database)
 * [How can I explore the solr?](#how-can-i-explore-the-solr)
-* [How do I run tests?](#how-do-i-run-tests)
 
 Debugging Docker:
 * [How can I tell if all the containers are running?](#how-can-i-tell-if-all-the-containers-are-running)
@@ -87,7 +87,7 @@ There are two predefined basic users:
 * password: _defined in `.dassie/db/seeds.rb`
 
 *** 
-### How do I set a breakpoint in the application?
+### How do I set a breakpoint?
 
 Set breakpoints using `byebug` just as you usually would.
 
@@ -119,6 +119,31 @@ _CAUTION: If you type <CTRL><C>, the container will be stopped which is generall
 * When done, use the instructions above to detach from the application container.
 
 _NOTE: It will take a bit for any output from the test to be shown in the terminal where you ran the test.  Be patient, once the test starts running, there will be output._
+
+***
+### How do I run tests?
+
+See also [How do I set a breakpoint?](#how-do-i-set-a-breakpoint).
+
+**Run all tests**
+
+```
+docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec"
+```
+
+**Run all tests in a spec file**
+
+```
+docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec spec/path/to/spec.rb"
+```
+where, `spec/path/to/spec.rb` is a path like `spec/controllers/hyrax/dashboard_controller_spec.rb`
+
+**Run one test in a spec file**
+
+```
+docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec spec/path/to/spec.rb:18"
+```
+where, `spec/path/to/spec.rb` is a path like `spec/controllers/hyrax/dashboard_controller_spec.rb` and 18 is the first line number of the test you want to run.
 
 ***
 ### How can I explore the application code?
@@ -182,29 +207,6 @@ There are 4 cores created for solr:
 * hyrax-valkyrie-test - rspec tests that test using Valkyrie to write to solr write to this core.
 
 You can access the solr UI for all cores at:  http://localhost:8983/solr/
-
-***
-### How do I run tests?
-
-**Run all tests**
-
-```
-docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec"
-```
-
-**Run all tests in a spec file**
-
-```
-docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec spec/path/to/spec.rb"
-```
-where, `spec/path/to/spec.rb` is a path like `spec/controllers/hyrax/dashboard_controller_spec.rb`
-
-**Run one test in a spec file**
-
-```
-docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec spec/path/to/spec.rb:18"
-```
-where, `spec/path/to/spec.rb` is a path like `spec/controllers/hyrax/dashboard_controller_spec.rb` and 18 is the first line number of the test you want to run.
 
 ***
 ### How can I tell if all the containers are running?

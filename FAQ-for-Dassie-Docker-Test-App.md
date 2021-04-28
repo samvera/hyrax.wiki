@@ -17,6 +17,7 @@ Testing and Debugging Hyrax:
 * [How can I explore the application code?](#how-can-i-explore-the-application-code)
 * [How can I view the application log?](#how-can-i-view-the-application-log)
 * [How can I explore the database?](#how-can-i-explore-the-database)
+* [How can I explore the solr?](#how-can-i-explore-the-solr)
 * [How do I run tests?](#how-do-i-run-tests)
 
 Debugging Docker:
@@ -138,6 +139,17 @@ Quit postgres with:
 ```
 
 Type `exit` to end the bash shell when done.
+
+***
+### How can I explore the solr?
+
+There are 4 cores created for solr:
+* hyrax - Hyrax application writes to this core.
+* hyrax_test - rspec tests write to this core.
+* hyrax-valkyrie-dev - If Hyrax is configured to use Valkyrie to write to solr, the application will also write to this core.
+* hyrax-valkyrie-test - rspec tests that test using Valkyrie to write to solr write to this core.
+
+You can access the solr UI for all cores at:  http://localhost:8983/solr/
 
 ***
 ### How do I run tests?

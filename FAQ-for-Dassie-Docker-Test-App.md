@@ -95,15 +95,28 @@ Set breakpoints using `byebug` just as you usually would.
 **Attaching to the application container**
 
 * get the name of the application container
-  * list all containers with: `docker container ls -a`
+  * list all containers with: 
+```
+docker container ls -a
+```
   * note the container id or name for the container with name like `hyrax_3_0_app_1`
-* attach to the application (assumes the container name is `hyrax_3_0_app_1`): `docker attach hyrax_3_0_app_1`
+* attach to the application (assumes the container name is `hyrax_3_0_app_1`): 
+```
+docker attach hyrax_3_0_app_1
+```
+
+_NOTE: There won't be any output in the terminal window after executing attach until an action is taken in the browser that causes output._
 
 TO DETACH: 
 
-* In the terminal window where you executed the attach command, type <CTRL><P> followed by <CTRL><Q>.
+* In the terminal window where you executed the attach command, execute key sequence...
 
-_CAUTION: If you type <CTRL><C>, the container will be stopped which is generally undesirable._
+```
+<CTRL><P>
+<CTRL><Q>
+```
+
+_CAUTION: If you type `<CTRL><C>`, the container will be stopped which is generally undesirable._
 
 **Debugging in the browser**
 

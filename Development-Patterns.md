@@ -8,6 +8,7 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 * Patterns
   * Model-View-Controller
   * Presenters and Views
-  * Transactions and Publication-Subscription
+  * [[Publish-Subscribe]
+  * Transactions
   * Search Builders for Blacklight Solr
   * Accessing Solr outside of Blacklight

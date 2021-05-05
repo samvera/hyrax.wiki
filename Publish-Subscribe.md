@@ -13,7 +13,7 @@ This is often referred to as Pub-Sub.  In this model, code will publish a messag
 | Publish (aka pub) | The act of publishing a message. |
 | Publisher | The infrastructure code that processes the pub-sub registration, listening for messages, and forwarding to the code implementing the response to events in listeners. |
 | Subscribe (aka sub) | Registering a listener to listen for a message in a registered Listener class. |
-| Message | A string message that is registered as an event in a Listener class. |
+| Message | A string message that is registered as an event in a Listener class. In our implementation, all Listener methods beginning with `on_` (e.g. `on_object_metadata_updated`) are registered as possible event messages (e.g. `object.metadata.updated`).  |
 | Listener | A class registered to listen for specific messages.  It has methods that process the message.  The method follows naming conventions to match a message to the event method that processes it. |
 
 ## Hyrax Specifics
@@ -42,8 +42,12 @@ This is often referred to as Pub-Sub.  In this model, code will publish a messag
 * Publish a message
   * `Hyrax.publisher.publish('object.metadata.updated', object: saved, user: user)`
 
-It is common for a code publishing an event to publish multiple events.  For example, when a work is created, two messages will be published...
+### General Observations
+
+Multiple events can be published to process the changes that have happened.  For example, when a work is created, two messages will be published...
 ```
   Hyrax.publisher.publish('object.deposited', object: curation_concern, user: user)
   Hyrax.publisher.publish('object.metadata.updated', object: curation_concern, user: user)
 ```
+
+Transactions will publish events once a step or series of steps have successfully completed.  For example, the above messages are only published if the save was successful.  See [lib/hyrax/transactions/steps/save.rb](https://github.com/samvera/hyrax/blob/v3.0.1/lib/hyrax/transactions/steps/save.rb#L41-L42)

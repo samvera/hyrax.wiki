@@ -1,0 +1,49 @@
+_NOTE: At this writing, all links are to code in Release 3.0.1._
+
+# Publish-Subscribe
+
+## General Overview
+
+This is often referred to as Pub-Sub.  In this model, code will publish a message (e.g. `metadata_updated`).  There is a corresponding listener that is registered to listen for that message.  The listener has a method that will execute some statements in response to the message.
+
+## Terminology
+
+| Term | Description |
+| -- | -- |
+| Publish (aka pub) | The act of publishing a message. |
+| Publisher | The infrastructure code that processes the pub-sub registration, listening for messages, and forwarding to the code implementing the listener. |
+| Subscribe (aka sub) | Registering a listener to listen for a message in a registered Listener class. |
+| Message | A string message that is registered as an event in a Listener class. |
+| Listener | A class registered to listen for specific messages.  It has methods that process the message.  The method follows naming conventions to match a message to the event method that processes it. |
+
+## Hyrax Specifics
+
+* Publisher _(information only - you won't need to make any changes here)_
+  * Which publisher to use is defined in [Hyrax::Configuration](https://github.com/samvera/hyrax/blob/v3.0.1/lib/hyrax/configuration.rb#L684-L687).
+  * At this time, we are using [Hyrax::Publisher](https://github.com/samvera/hyrax/blob/v3.0.1/lib/hyrax/publisher.rb) as the publisher.
+* Listener
+  * There are many listeners defined.
+  * The classes defined in [app/services/hyrax/listeners\(https://github.com/samvera/hyrax/tree/v3.0.1/app/services/hyrax/listeners)
+  * Listener classes are autoloaded in [app/services/hyrax/listeners.rb](https://github.com/samvera/hyrax/blob/v3.0.1/app/services/hyrax/listeners.rb)
+  * Listeners are registered in [config/initializers/listeners.rb](https://github.com/samvera/hyrax/blob/v3.0.1/config/initializers/listeners.rb#L3-L13) with the publisher subscribing to the Listener.
+  * Listener defines a method with a name following the pattern for message names for each message it processes.
+* Messages
+  * A message can be published from anywhere with `Hyrax.publisher.publish('message.name', param: value)
+ 
+### An Example
+
+* Listener `MetadataIndexListener`
+  * registered in [config/initializers/listeners.rb](https://github.com/samvera/hyrax/blob/v3.0.1/config/initializers/listeners.rb#L6)
+  * defined in [app/services/hyrax/listeners/metadata_index_listener.rb](https://github.com/samvera/hyrax/blob/v3.0.1/app/services/hyrax/listeners/metadata_index_listener.rb)
+  * processes 2 messages
+    * method `#on_object_metadata_updated` processes message `object.metadata.updated`
+    * method `#on_object_deleted` processes message `object.deleted`
+  * both execute `Hyrax.index_adapter.save(resource: event[:object])`
+* Publish a message
+  * `Hyrax.publisher.publish('object.metadata.updated', object: saved, user: user)`
+
+It is common for a code publishing an event to publish multiple events.  For example, when a work is created, two messages will be published...
+```
+  Hyrax.publisher.publish('object.deposited', object: curation_concern, user: user)
+  Hyrax.publisher.publish('object.metadata.updated', object: curation_concern, user: user)
+```

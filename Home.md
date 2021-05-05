@@ -14,6 +14,7 @@ Welcome to the Hyrax wiki! This wiki gathers documentation as the community trie
 * [[Backup and Restoration]]
 * [[Hyrax Development Guide]]
     * [[FAQ for Dassie Docker Test App]]
+    * [[Development Patterns]]
 * [[Release management process]]
 
 # Other notes

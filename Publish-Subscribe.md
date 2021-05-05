@@ -1,3 +1,5 @@
+##### < [Back to Patterns](https://github.com/samvera/hyrax/wiki/Development-Patterns)
+----
 _NOTE: At this writing, all links are to code in Release 3.0.1._
 
 # Publish-Subscribe

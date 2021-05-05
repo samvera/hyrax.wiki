@@ -11,7 +11,7 @@ This is often referred to as Pub-Sub.  In this model, code will publish a messag
 | Term | Description |
 | -- | -- |
 | Publish (aka pub) | The act of publishing a message. |
-| Publisher | The infrastructure code that processes the pub-sub registration, listening for messages, and forwarding to the code implementing the listener. |
+| Publisher | The infrastructure code that processes the pub-sub registration, listening for messages, and forwarding to the code implementing the response to events in listeners. |
 | Subscribe (aka sub) | Registering a listener to listen for a message in a registered Listener class. |
 | Message | A string message that is registered as an event in a Listener class. |
 | Listener | A class registered to listen for specific messages.  It has methods that process the message.  The method follows naming conventions to match a message to the event method that processes it. |

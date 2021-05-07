@@ -99,10 +99,10 @@ Set breakpoints using `byebug` just as you usually would.
 ```
 docker container ls -a
 ```
-  * note the container id or name for the container with name like `hyrax_3_0_app_1`
-* attach to the application (assumes the container name is `hyrax_3_0_app_1`): 
+  * note the container id or name for the container with name like `hyrax_app_1`
+* attach to the application (assumes the container name is `hyrax_app_1`): 
 ```
-docker attach hyrax_3_0_app_1
+docker attach hyrax_app_1
 ```
 
 _NOTE: There won't be any output in the terminal window after executing attach until an action is taken in the browser that causes output._
@@ -182,8 +182,8 @@ Type `exit` to end the sh shell when done.
 **Docker Dashboard**
 
 * click `Containers / Apps` in left side menu
-* click the arrow to the left of hyrax_3_0 to expand it to see the services
-* click on `hyrax_3_0_app_1` and the log will be displayed
+* click the arrow to the left of hyrax to expand it to see the services
+* click on `hyrax_app_1` and the log will be displayed
 
 **Through Command Line**
 ```
@@ -230,11 +230,11 @@ You can access the solr UI for all cores at:  http://localhost:8983/solr/
 ***
 ### How can I tell if all the containers are running?
 
-_NOTE: hyrax_3_0_db_migrate_1 and hyrax_3_0_sidekiq_1 will show EXITED (0).  These are used for initial migration and then stop._
+_NOTE: hyrax_db_migrate_1 and hyrax_sidekiq_1 will show EXITED (0).  These are used for initial migration and then stop._
 
 **In Docker Desktop:**
 * Go to Containers/Apps (left side menu) 
-* expand `hyrax_3_0` (main content area) - This lists all the containers and their state (e.g. RUNNING, EXITED)
+* expand `hyrax` (main content area) - This lists all the containers and their state (e.g. RUNNING, EXITED)
 
 **Using the Command Line**
 The following command will list all containers started as services by docker compose.  It will list the state of each service (e.g. Up, Exit).
@@ -248,7 +248,7 @@ docker-compose ps
 
 **In Docker Desktop:**
 * click `Containers / Apps` in left side menu
-* click the arrow to the left of hyrax_3_0 to expand it to see the services
+* click the arrow to the left of hyrax to expand it to see the services
 * click on a service in the list and the log for that service will be displayed
 
 ***

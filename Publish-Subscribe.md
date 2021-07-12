@@ -6,7 +6,7 @@ _NOTE: At this writing, all links are to code in Release 3.0.1._
 
 ## General Overview
 
-This is often referred to as Pub-Sub.  In this model, code will publish a message (e.g. `metadata_updated`).  There is a corresponding listener that is registered to listen for that message.  The listener has a method that will execute some statements in response to the message.
+This is often referred to as Pub-Sub.  Using the Pub-Sub approach, code will publish a message (e.g. `metadata_updated`).  There is a corresponding listener that subscribes to listen for that message.  The listener has a method that will execute some statements in response to the message.
 
 ## Terminology
 

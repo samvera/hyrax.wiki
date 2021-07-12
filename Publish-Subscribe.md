@@ -16,7 +16,7 @@ This is often referred to as Pub-Sub.  Using the Pub-Sub approach, code will pub
 | Publisher | The infrastructure code that processes the pub-sub registration, listening for messages, and forwarding to the code implementing the response to events in listeners. |
 | Subscribe (aka sub) | Registering a listener to listen for a message in a registered Listener class. |
 | Message | A string message that is registered as an event in a Listener class. In our implementation, all Listener methods beginning with `on_` (e.g. `on_object_metadata_updated`) are registered as possible event messages (e.g. `object.metadata.updated`).  |
-| Listener | A class registered to listen for specific messages.  It has methods that process the message.  The method follows naming conventions to match a message to the event method that processes it. |
+| Listener | A class registered to listen for specific messages.  It has methods that process each message.  The method follows naming conventions to match a message (e.g. `object.metadata.updated`) to the event method (e.g. `on_object_metadata_updated`) that processes it. |
 
 ## Hyrax Specifics
 

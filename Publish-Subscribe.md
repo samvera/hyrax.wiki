@@ -25,7 +25,7 @@ This is often referred to as Pub-Sub.  Using the Pub-Sub approach, code will pub
   * At this time, we are using [Hyrax::Publisher](https://github.com/samvera/hyrax/blob/v3.0.1/lib/hyrax/publisher.rb) as the publisher.
 * Listener
   * There are many listeners defined.
-  * The classes defined in [app/services/hyrax/listeners\(https://github.com/samvera/hyrax/tree/v3.0.1/app/services/hyrax/listeners)
+  * The classes are defined in [app/services/hyrax/listeners](https://github.com/samvera/hyrax/tree/v3.0.1/app/services/hyrax/listeners)
   * Listener classes are autoloaded in [app/services/hyrax/listeners.rb](https://github.com/samvera/hyrax/blob/v3.0.1/app/services/hyrax/listeners.rb)
   * Listeners are registered in [config/initializers/listeners.rb](https://github.com/samvera/hyrax/blob/v3.0.1/config/initializers/listeners.rb#L3-L13) with the publisher subscribing to the Listener.
   * Listener defines a method with a name following the pattern for message names for each message it processes.

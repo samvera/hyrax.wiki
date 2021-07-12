@@ -30,7 +30,7 @@ This is often referred to as Pub-Sub.  Using the Pub-Sub approach, code will pub
   * Listeners are registered in [config/initializers/listeners.rb](https://github.com/samvera/hyrax/blob/v3.0.1/config/initializers/listeners.rb#L3-L13) with the publisher subscribing to the Listener.
   * Listener defines a method with a name (e.g. `on_object_metadata_updated`) following the pattern for message names (e.g. `object.metadata.updated`) for each message it processes.
 * Messages
-  * A message can be published from anywhere with `Hyrax.publisher.publish('message.name', param: value)
+  * A message can be published from anywhere with `Hyrax.publisher.publish('message.name', param: value)`
  
 ### An Example
 

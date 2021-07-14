@@ -4,7 +4,7 @@ Whenever Hyrax performs one of the actions associated with a named Event, it pro
 
 Listeners can perform any kind of action in response to published events, from critical behavior like triggering workflow state changes and updating indexes to administrative/informational tasks like logging or data collection for analytics. These kinds of tasks are hard to do consistently when many peices of code across multiple gems may perform the same action. By providing a unified and documented interface, we hope to shift the burden of consistency from Hyrax applications to the engine itself.
 
-The key point of reference for the implementation of this system is [`Hyrax::Publisher`](https://github.com/samvera/hyrax/blob/v3.0.1/lib/hyrax/publisher.rb).
+The key point of reference for the implementation of this system is [`Hyrax::Publisher`](https://www.rubydoc.info/github/samvera/hyrax/Hyrax/Publisher).
 
 #### Topics
 

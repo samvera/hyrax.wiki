@@ -27,6 +27,8 @@
 * chart: upgrade solr bitnami chart to 1.0 ([#5008](https://github.com/samvera/hyrax/pull/5008))
 * chart: define a fallback/dummy fcrepo host ([#5009](https://github.com/samvera/hyrax/pull/5009))
 * Split off hyrax-work-base image and bundle install from dassie ([#4997](https://github.com/samvera/hyrax/pull/4997))
+* Trigger nurax-dev deploy on commits to hyrax/main ([#4966](https://github.com/samvera/hyrax/pull/4966))
+* Don't warn or use Gemfile.extra when not using engine_cart ([#4962](https://github.com/samvera/hyrax/pull/4962))
 
 # Valkyrie Work
 
@@ -49,8 +51,6 @@
 * add WorkShowPresenter#member_count; avoid #size ([#4950](https://github.com/samvera/hyrax/pull/4950))
 * document and test Hyrax::ContextualPath ([#4958](https://github.com/samvera/hyrax/pull/4958))
 * helperize download link display flag ([#4965](https://github.com/samvera/hyrax/pull/4965))
-* Trigger nurax-dev deploy on commits to hyrax/main ([#4966](https://github.com/samvera/hyrax/pull/4966))
-* Don't warn or use Gemfile.extra when not using engine_cart ([#4962](https://github.com/samvera/hyrax/pull/4962))
 * make VersionPresenterList an Enumerable; extract creation to factory ([#4975](https://github.com/samvera/hyrax/pull/4975))
 * add a ChangeSet-based form for file sets ([#4976](https://github.com/samvera/hyrax/pull/4976))
 * extract view dependency on NestedCollectionQueryService to helper ([#4982](https://github.com/samvera/hyrax/pull/4982))

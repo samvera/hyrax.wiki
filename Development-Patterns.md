@@ -8,7 +8,12 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 * Patterns
   * Model-View-Controller
   * Presenters and Views
+  * Forms and Change Sets
   * [[Publish-Subscribe]]
   * Transactions
   * Search Builders for Blacklight Solr
   * Accessing Solr outside of Blacklight
+
+* Deprecated or Deprecating Patterns
+  * [Actor Stack](https://github.com/samvera/hyrax/tree/v3.0.2/app/actors/hyrax/actors) - Being replaced by [Transactions](https://github.com/samvera/hyrax/tree/main/lib/hyrax/transactions)
+  * Forms - Forms that `include HydraEditor::Form` are being replaced by Valkyrie Change Sets by extending `< Hyrax::ChangeSet`.  Both are in the [forms](https://github.com/samvera/hyrax/tree/main/app/forms/hyrax/forms) directory.

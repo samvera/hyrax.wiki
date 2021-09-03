@@ -16,6 +16,7 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 * Transactions
 * Search Builders for Blacklight Solr
 * Accessing Solr outside of Blacklight
+* Abilities and Permissions
 
 
 ### Deprecating Patterns

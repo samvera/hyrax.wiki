@@ -13,6 +13,8 @@ The topics (aka 'channels' or 'event types') Hyrax supports are:
 | Topic                         | Payload | Added |
 |-------------------------------|---------|-------|
 | 'batch.created' |  |  3.0.0 |
+| 'collection.membership.updated' | | 3.0.0 |
+| 'collection.metadata.updated' | | 3.0.0 |
 | 'file.set.audited' | | 3.0.0 |
 | 'file.set.attached' | | 3.0.0 |
 | 'file.set.url.imported' | | 3.0.0 |

@@ -23,7 +23,7 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 
 * [Actor Stack](https://github.com/samvera/hyrax/tree/v3.0.2/app/actors/hyrax/actors) - Being replaced by [Transactions](https://github.com/samvera/hyrax/tree/main/lib/hyrax/transactions)
 * Forms - Forms that `include HydraEditor::Form` are being replaced by Valkyrie Change Sets by extending `< Hyrax::ChangeSet`.  Both are in the [forms](https://github.com/samvera/hyrax/tree/main/app/forms/hyrax/forms) directory.
-* Specs - prefer `FactoryBot.create` or `FactoryBot.build` over `create` or `build`
+* Specs - prefer `FactoryBot.create` or `FactoryBot.build` over `create` or `build`.  If you are editing a spec, you can help this transition by adding `FactoryBot.` to `create` and `build` statements.
 
 
 ### Deprecated Patterns

@@ -357,13 +357,13 @@ These steps can be used to run a Hyrax-based application in a self-contained vir
 
 ## Get all of the Ubuntu packages needed for the prerequisites:
 
-`apt install tomcat9 mysql-server mysql-client libsqlite3-dev redis imagemagick libreoffice ffmpeg default-jdk ruby rails nodejs build-essential patch ruby-dev zlib1g-dev liblzma-dev`
+`apt install tomcat9 mysql-server mysql-client libsqlite3-dev redis imagemagick libreoffice ffmpeg default-jdk ruby rails nodejs build-essential patch ruby-dev zlib1g-dev liblzma-dev git`
 
 ## Generate the Hyrax application:
 
-`rails new my_app -m https://raw.githubusercontent.com/samvera/hyrax/v3.0.0-rc2/template.rb`
+`rails new my_app -m https://raw.githubusercontent.com/samvera/hyrax/v3.2.0/template.rb`
 
-`cd my_app` and then [create the test app](#generate-test-app) with `rake engine_cart:generate`
+`cd my_app`
 
 ## Start Solr, Fedora, and Rails servers: 
 
@@ -378,6 +378,8 @@ Run `fcrepo_wrapper` command in separate terminal window to start Fedora
 Run rails app in yet another terminal window:  `puma -b tcp://0.0.0.0:3000`
 
 Hyrax should run at `[ip number]:3000` or `localhost:3000`
+
+A new application will need to run migrations: `rake db:migrate`
 
 # Regenerating the README TOC
 

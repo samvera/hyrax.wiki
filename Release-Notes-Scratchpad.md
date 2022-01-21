@@ -26,8 +26,8 @@
 
 * Adding to troubleshooting section ([#5262](https://github.com/samvera/hyrax/pull/5262))
 
-# Log4J CVE addressed
-* Update Solr version to 8.11.1 in Chart to more permanently address the log4j CVE) (commit: https://github.com/samvera/hyrax/commit/4ad489f437073a2eae88a13c717744be092a47d1)
+# Helm Chart Improvements
+* Update Solr version to 8.11.1 in Chart ([#5302](https://github.com/samvera/hyrax/pull/5302))
 
 # Other
 

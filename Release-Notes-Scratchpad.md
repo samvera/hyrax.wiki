@@ -11,6 +11,7 @@
 * [#4530](https://github.com/samvera/hyrax/issues/4530) - Analytics Graph is not responsive on mobile devices
 * [#3551](https://github.com/samvera/hyrax/issues/3551) - Work stats page discrepancy in the dates on mouseover for pageviews chart
 * [#2542](https://github.com/samvera/hyrax/issues/2542) - Clarity on what a pageview is and what a download is and how they are generated
+* [#2566](https://github.com/samvera/hyrax/issues/2566) - Single Work Analytics Page 
 * Provide a NullAnalyticsParser if no analytics provider is given ([#5284](https://github.com/samvera/hyrax/pull/5284))
 * Support previous yaml config structure for Analytics ([#5315](https://github.com/samvera/hyrax/pull/5315))
 * Fix SerializationError in Regenerate Derivatives task (#5296)

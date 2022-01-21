@@ -17,6 +17,7 @@
 
 # Valkyrie Work
 
+* Valkyrie characterization and File attachment (#5321, #5323, #5324)
 * Add transactions for creating an admin set (connected to issue [#5130](https://github.com/samvera/hyrax/issues/5130)) ([#5268](https://github.com/samvera/hyrax/pull/5268))
 * Add validations for required fields to pcdm_collection_form ([#5274](https://github.com/samvera/hyrax/pull/5274))
 * Test creation of collections when valkyrie resource & fix failures ([#5267](https://github.com/samvera/hyrax/pull/5267))
@@ -24,6 +25,8 @@
 * check Collection `create_any` permissions based on the configured Collection model class (permissions) (#5273) 
 * Temporarily skip thumbnail for PcdmCollection ([#5287](https://github.com/samvera/hyrax/pull/5287))
 * Fix indexing of RDF Types in ValkyrieFileSetIndexer (#5297)
+* wings: add an error message for a wings/fedora-specific error (#5322)
+
 # Documentation Improvements
 
 * Adding to troubleshooting section ([#5262](https://github.com/samvera/hyrax/pull/5262))
@@ -40,3 +43,5 @@
 * Fix dashboard/my/collections when default admin set table doesn’t exist ([#5328 ](https://github.com/samvera/hyrax/pull/5328))
 * Reduce usage of `SearchBuilder#where` (replace with `#with` in some QA services) (#5312)
 * Pass through `Hyrax::Controller#search_builder_class` and `#repository` for Blacklight 7 compatibility (#5306)
+* Add `#blacklight_config` to `Hyrax::RestrictionService` (#5306)
+* don't attempt to save `AF::WithMetadataMetadataNode#file_hash`, which is an internal property for fcrepo (#5320)

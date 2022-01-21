@@ -37,3 +37,4 @@
 * CI: use new orb bundle command ([#5319](https://github.com/samvera/hyrax/pull/5319))
 * Adds workflow to trigger nurax deploy on push ([#5253](https://github.com/samvera/hyrax/pull/5253))
 * Do not get all collections for dashboard ([#5325](https://github.com/samvera/hyrax/pull/5325))
+* Fix dashboard/my/collections when default admin set table doesn’t exist ([#5328 ](https://github.com/samvera/hyrax/pull/5328))

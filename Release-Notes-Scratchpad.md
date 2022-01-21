@@ -4,6 +4,7 @@
 * [#5272](https://github.com/samvera/hyrax/issues/5272) - Create Collection button missing when collection model is PcdmCollection
 * [#5248](https://github.com/samvera/hyrax/issues/5248) - Remove generated feature tests for AF based work types [solution is not removal but marking test as pending]
 * [#5281](https://github.com/samvera/hyrax/issues/5281) - Newly created Hyrax::PcdmCollection not in dashboard -> collections
+* Fix SerializationError in Regenerate Derivatives task ([#5296](https://github.com/samvera/hyrax/pull/5296))
 
 # Analytics Improvements (PR [#5089](https://github.com/samvera/hyrax/pull/5089))
 
@@ -14,7 +15,6 @@
 * [#2566](https://github.com/samvera/hyrax/issues/2566) - Single Work Analytics Page 
 * Provide a NullAnalyticsParser if no analytics provider is given ([#5284](https://github.com/samvera/hyrax/pull/5284))
 * Support previous yaml config structure for Analytics ([#5315](https://github.com/samvera/hyrax/pull/5315))
-* Fix SerializationError in Regenerate Derivatives task (#5296)
 
 # Valkyrie Work
 

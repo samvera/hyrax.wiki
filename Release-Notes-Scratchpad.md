@@ -5,9 +5,9 @@
 * [#5248](https://github.com/samvera/hyrax/issues/5248) - Remove generated feature tests for AF based work types [solution is not removal but marking test as pending]
 * [#5281](https://github.com/samvera/hyrax/issues/5281) - Newly created Hyrax::PcdmCollection not in dashboard -> collections
 
-# Analytics Improvements
+# Analytics Improvements (PR [#5089](https://github.com/samvera/hyrax/pull/5089))
 
-* [#4564](https://github.com/samvera/hyrax/issues/4564) - Thinking about analytics 
+* [#4564](https://github.com/samvera/hyrax/issues/4564) - Thinking about analytics
 * [#4530](https://github.com/samvera/hyrax/issues/4530) - Analytics Graph is not responsive on mobile devices
 * [#3551](https://github.com/samvera/hyrax/issues/3551) - Work stats page discrepancy in the dates on mouseover for pageviews chart
 * [#2542](https://github.com/samvera/hyrax/issues/2542) - Clarity on what a pageview is and what a download is and how they are generated
@@ -25,13 +25,13 @@
 # Documentation Improvements
 
 * Adding to troubleshooting section ([#5262](https://github.com/samvera/hyrax/pull/5262))
+* Add a list of actions that Hyrax::Ability defines rules for ([#5260](https://github.com/samvera/hyrax/pull/5260))
 
 # Helm Chart Improvements
 * Update Solr version to 8.11.1 in Chart ([#5302](https://github.com/samvera/hyrax/pull/5302))
 
 # Other
 
-* Add a list of actions that Hyrax::Ability defines rules for ([#5260](https://github.com/samvera/hyrax/pull/5260))
 * Bump engine cart cache ([#5269](https://github.com/samvera/hyrax/pull/5269))
 * Update dassie schema to include new hyrax_default_administrative_set table ([#5270](https://github.com/samvera/hyrax/pull/5270))
 * CI: use new orb bundle command ([#5319](https://github.com/samvera/hyrax/pull/5319))

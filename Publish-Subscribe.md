@@ -53,3 +53,34 @@ Multiple events can be published to process the changes that have happened.  For
 ```
 
 Transactions will publish events once a step or series of steps have successfully completed.  For example, the above messages are only published if the save was successful.  See [lib/hyrax/transactions/steps/save.rb](https://github.com/samvera/hyrax/blob/v3.0.1/lib/hyrax/transactions/steps/save.rb#L41-L42)
+
+### Testing
+
+The following is an example of testing that a published method was successfully called.  You need to following:
+* require 'hyrax/specs/spy_listener'
+* define a listener
+* subscribe to the listener before the test
+* unsubscribe from the listener after the test
+* test that the message was called
+
+These requirements are seen in the following example...
+
+```
+require 'hyrax/specs/spy_listener'
+
+describe "MyClass" do
+  describe "#my_method that publishes a message" do
+    let(:listener) { Hyrax::Specs::SpyListener.new }
+
+    before { Hyrax.publisher.subscribe(listener) }
+    after  { Hyrax.publisher.unsubscribe(listener) }
+
+    it 'publishes a message' do
+      # using object_metadata_updated message as an example; change to the actual published message
+      expect { described_class.new.my_method }
+        .to change { listener.object_metadata_updated&.payload }
+    end
+  end
+end
+```
+

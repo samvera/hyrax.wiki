@@ -1,3 +1,6 @@
+Reference: 
+* [Dive in to Valkyrie](https://github.com/samvera/valkyrie/wiki/Dive-into-Valkyrie)
+* [Hyrax-Valkyrie - Tips and Tricks](https://docs.google.com/document/d/1wxv_tVJefAYqPGXkTR93YI__NwZbM_7SbwdhcdYRS7w/edit?usp=sharing)
 
 ## Overview
 As of version 3.0.0, Hyrax has limited experimental support for [Valkyrie](https://github.com/samvera/valkyrie/wiki) as a replacement for `ActiveFedora`. This is provided through a specialized Valkyrie adapter called [`Wings`](https://github.com/samvera/hyrax/blob/master/lib/wings.rb) (for "Hyrax-on-Wings"). This guide aims to document recommended use of Valkyrie for [Hyrax-based applications](https://github.com/samvera/hyrax), and internally within the Hyrax code base. For now, it will also document known limitations of the Wings adapter. 

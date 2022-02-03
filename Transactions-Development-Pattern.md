@@ -24,7 +24,7 @@ _NOTE: Transactions are not reversible.  But if the steps stop anywhere before t
 
 ## Hyrax Specifics
 
-### Location of Related Code
+### Defining Transactions and Steps
 
 **Container Registry**
 

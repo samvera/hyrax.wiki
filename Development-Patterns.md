@@ -13,7 +13,7 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 * Presenters and Views
 * Forms and Change Sets
 * [[Publish-Subscribe]]
-* Transactions
+* [[Transactions]]
 * Search Builders for Blacklight Solr
 * Accessing Solr outside of Blacklight
 * Abilities and Permissions

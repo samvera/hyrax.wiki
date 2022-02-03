@@ -1,0 +1,64 @@
+##### < [Back to Patterns](https://github.com/samvera/hyrax/wiki/Development-Patterns)
+----
+_NOTE: At this writing, all links are to code in Release 3.3.0._
+
+# Transactions
+
+## General Overview
+
+
+## Navigating the Model
+
+### Works in an Admin Set
+
+#### How to add a work to an admin set?
+
+#### How to check if a work is in an admin set?
+
+#### How to find all works in an admin set? (child-works)
+
+#### How to find the admin set that a work is in? (parent-admin-set)
+
+
+### Collections in Collections
+
+#### How to add a collection to a collection?
+
+#### How to check if a collection is in a collection?
+
+#### How to find all collections in a collection? (child-collections)
+
+#### How to find all collections that a collection is in? (parent-collections)
+
+
+### Works in Collections
+
+#### How to add a work to a collection?
+
+#### How to check if a work is in a collection?
+
+#### How to find all works in a collection? (child-works)
+
+#### How to find all collections that a work is in? (parent-collections)
+
+
+### Works in a Work
+
+#### How to add a work to a work?
+
+#### How to check if a work is in a work?
+
+#### How to find all works in a work? (child-works)
+
+#### How to find a work that a work is in? (parent-work)
+
+
+### Files (and File Sets) in a Work
+
+#### How to add a file to a work?
+
+#### How to check if a file is in a work?
+
+#### How to find all files in a work? (child-files)
+
+#### How to find the work that a file is in? (parent-work)

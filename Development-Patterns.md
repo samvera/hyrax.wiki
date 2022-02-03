@@ -5,7 +5,7 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 * [Understanding Admin Sets and Collections](https://samvera.github.io/collection-overview.html)
 * Works
 * FileSets and Files
-
+* Relationships
 
 ### Patterns
 

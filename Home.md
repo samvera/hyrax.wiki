@@ -15,6 +15,7 @@ Welcome to the Hyrax wiki! This wiki gathers documentation as the community trie
 * [[Hyrax Development Guide]]
     * [[FAQ for Dassie Docker Test App]]
     * [[Development Patterns]]
+    * [[Hyrax Valkyrie Usage Guide]]
 * [[Release management process]]
 
 # Other notes

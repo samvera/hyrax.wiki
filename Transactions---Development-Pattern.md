@@ -8,9 +8,9 @@ _NOTE: At this writing, all links are to code in Release 3.3.0._
 
 Transactions provide a way to run multiple steps in a predetermined order.  Steps in a transactions can modify values in a change set or in the resource associated with the change set once the change set is saved.
 
-Typically, the transaction is initiated with the change set.  One of the steps will save the change set, which syncs it with a resource.  From that point on, the steps operate on the resource.
+Typically, the transaction is initiated with a change set when an action saving a form is executed in a controller.  One of the steps will save the change set, which syncs it with a resource.  From that point on, the steps operate on the resource.
 
-_NOTE: Transactions are not reversible.  But if the steps stop anywhere before the change set being saved, then the transaction will be a no-op._
+_NOTE: Transactions are not reversible.  But if the steps stop anywhere before the change set is saved, then the transaction will be a no-op._
 
 ## Terminology
 

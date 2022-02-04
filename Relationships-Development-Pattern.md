@@ -32,8 +32,6 @@ The relationships:
 
 ### Collections in Collections
 
-#### How to check if a collection is in a collection?
-
 #### How to find child-collections?
 
 Parent Collection: 

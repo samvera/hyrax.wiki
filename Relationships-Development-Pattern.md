@@ -34,10 +34,15 @@ work_ids = Hyrax.custom_queries.find_inverse_references_by(resource: admin_set, 
 works = Hyrax.custom_queries.find_inverse_references_by(resource: admin_set, property: admin_set_id)
 ```
 
-
 #### How to find the admin set that a work is in?
 
+Works: have a direct link to the admin set in attribute: `:admin_set_id`
 
+The following will find a work's admin set:
+```
+admin_set_id = work.admin_set_id
+admin_set = Hyrax.query_service.find_by(id: work.admin_set_id)
+```
 
 ### Collections in Collections
 

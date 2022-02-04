@@ -10,7 +10,7 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 ### Patterns
 
 * Model-View-Controller
-* Presenters and Views
+* [Presenters and Views](https://github.com/samvera/hyrax/wiki/Presenters-and-Views-Development-Pattern)
 * Forms and Change Sets
 * [Publish-Subscribe](https://github.com/samvera/hyrax/wiki/Publish-Subscribe-Development-Pattern)
 * [Transactions](https://github.com/samvera/hyrax/wiki/Transactions-Development-Pattern)

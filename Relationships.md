@@ -2,9 +2,16 @@
 ----
 _NOTE: At this writing, all links are to code in Release 3.3.0._
 
-# Transactions
+# Relationships
 
 ## General Overview
+
+* A Collection MAY be in one or more Collections (NOTE: The collection type of both MUST support nesting.)
+* A Work MUST be in one and only one Admin Set (NOTE: This is a special type of Collection requiring Work membership.)
+* A Work MAY be in one or more Collections (NOTE: Some collection types require a Work, if it is in a Collection of that type, to be in one and only one Collection of that type.)
+* A Work MAY be in another Work
+* A Work MAY have one or more File Sets with Files
+* A File Set MUST contain one uploaded File and MAY container multiple derivatives of that File
 
 
 ## Navigating the Model

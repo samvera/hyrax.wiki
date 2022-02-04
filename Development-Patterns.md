@@ -12,8 +12,8 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 * Model-View-Controller
 * Presenters and Views
 * Forms and Change Sets
-* [[Publish-Subscribe]]
-* [[Transactions]]
+* [Publish-Subscribe](https://github.com/samvera/hyrax/wiki/Publish-Subscribe-Development-Pattern)
+* [Transactions](https://github.com/samvera/hyrax/wiki/Transactions-Development-Pattern)
 * Search Builders for Blacklight Solr
 * Accessing Solr outside of Blacklight
 * Abilities and Permissions

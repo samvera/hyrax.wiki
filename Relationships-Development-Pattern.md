@@ -6,6 +6,10 @@ _NOTE: At this writing, all links are to code in Release 3.3.0._
 
 ## General Overview
 
+_NOTE: This is a developer oriented document.  As such, it only describes how to maintain relationships in code._
+
+The relationships:
+
 * A Collection MAY be in one or more Collections (_NOTE: The collection type of both MUST support nesting._)
 * A Work MUST be in one and only one Admin Set (_NOTE: This is a special type of Collection requiring Work membership._)
 * A Work MAY be in one or more Collections (_NOTE: Some collection types require a Work, if it is in a Collection of that type, to be in one and only one Collection of that type._)
@@ -18,13 +22,64 @@ _NOTE: At this writing, all links are to code in Release 3.3.0._
 
 ### Works in an Admin Set
 
-#### How to add a work to an admin set?
+#### How to find all works in an admin set?
 
-#### How to check if a work is in an admin set?
 
-#### How to find all works in an admin set? (child-works)
 
-#### How to find the admin set that a work is in? (parent-admin-set)
+#### How to find the admin set that a work is in?
+
+
+
+### Collections in Collections
+
+#### How to check if a collection is in a collection?
+
+#### How to find all collections in a collection? (child-collections)
+
+#### How to find all collections that a collection is in? (parent-collections)
+
+
+### Works in Collections
+
+#### How to check if a work is in a collection?
+
+#### How to find all works in a collection? (child-works)
+
+#### How to find all collections that a work is in? (parent-collections)
+
+
+### Works in a Work
+
+#### How to check if a work is in a work?
+
+#### How to find all works in a work? (child-works)
+
+#### How to find a work that a work is in? (parent-work)
+
+
+### Files (and File Sets) in a Work
+
+#### How to check if a file is in a work?
+
+#### How to find all files in a work? (child-files)
+
+#### How to find the work that a file is in? (parent-work)
+
+
+
+## Modifying Relationships
+
+### Works in an Admin Set
+
+#### How to move a work to a different admin set?
+
+When work is_a Hyrax::Work which is_a Valkyrie::Resource
+```
+work_resource.admin_set_id = admin_set_resource.id
+work_resource = Hyrax.persister.save(resource: work_resource)
+```
+
+_NOTE: The work will no longer be in the old Admin Set since it can belong to one and only one Admin Set._
 
 
 ### Collections in Collections
@@ -69,3 +124,4 @@ _NOTE: At this writing, all links are to code in Release 3.3.0._
 #### How to find all files in a work? (child-files)
 
 #### How to find the work that a file is in? (parent-work)
+

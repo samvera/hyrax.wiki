@@ -34,9 +34,27 @@ The relationships:
 
 #### How to check if a collection is in a collection?
 
-#### How to find all collections in a collection? (child-collections)
+#### How to find child-collections?
 
-#### How to find all collections that a collection is in? (parent-collections)
+Parent Collection: 
+* has no direct knowledge of children
+* must search for the children using the inverse relationship
+
+The following will find child-collections:
+```
+child_collection_ids = Hyrax.custom_queries.find_child_collection_ids(resource: parent_collection)
+child_collections = Hyrax.custom_queries.find_child_collections(resource: parent_collection)
+```
+
+#### How to find parent-collections?
+
+Children: have direct link to parent(s) in attribute: `:member_of_collection_ids`
+
+The following will find parent-collections:
+```
+parent_collection_ids = child_collection.member_of_collection_ids
+parent_collections = Hyrax.find_many_by_ids(ids: child_collection.member_of_collection_ids)
+```
 
 
 ### Works in Collections

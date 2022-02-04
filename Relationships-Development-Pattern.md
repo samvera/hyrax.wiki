@@ -30,8 +30,8 @@ Admin Set:
 
 The following will find works in the admin set:
 ```
-work_ids = Hyrax.custom_queries.find_inverse_references_by(resource: admin_set, property: admin_set_id).map(&:id)
-works = Hyrax.custom_queries.find_inverse_references_by(resource: admin_set, property: admin_set_id)
+work_ids = Hyrax.query_service.find_inverse_references_by(resource: admin_set, property: admin_set_id).map(&:id)
+works = Hyrax.query_service.find_inverse_references_by(resource: admin_set, property: admin_set_id)
 ```
 
 #### How to find the admin set that a work is in?

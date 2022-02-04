@@ -28,5 +28,5 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 
 ### Deprecated Patterns
 
-* [Callbacks](https://github.com/samvera/hyrax/blob/v3.0.2/app/services/hyrax/callbacks.rb) - Replaced by [[Publish-Subscribe]]
+* [Callbacks](https://github.com/samvera/hyrax/blob/v3.0.2/app/services/hyrax/callbacks.rb) - Replaced by [Publish-Subscribe](https://github.com/samvera/hyrax/wiki/Publish-Subscribe-Development-Pattern)
 

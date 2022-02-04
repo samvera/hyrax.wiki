@@ -28,10 +28,10 @@ Admin Set:
 * has no direct knowledge of works
 * must search for the works using the inverse relationship
 
-The following will find child-collections:
+The following will find works in the admin set:
 ```
-child_collection_ids = Hyrax.custom_queries.find_child_collection_ids(resource: parent_collection)
-child_collections = Hyrax.custom_queries.find_child_collections(resource: parent_collection)
+work_ids = Hyrax.custom_queries.find_inverse_references_by(resource: admin_set, property: admin_set_id).map(&:id)
+works = Hyrax.custom_queries.find_inverse_references_by(resource: admin_set, property: admin_set_id)
 ```
 
 

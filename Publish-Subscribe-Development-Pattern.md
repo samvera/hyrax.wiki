@@ -8,6 +8,8 @@ _NOTE: At this writing, all links are to code in Release 3.0.1._
 
 This is often referred to as Pub-Sub.  Using the Pub-Sub approach, code will publish a message (e.g. `metadata_updated`).  There is a corresponding listener that subscribes to listen for that message.  The listener has a method that will execute some statements in response to the message.
 
+See also [Hyrax's Event Bus (Hyrax::Publisher)](https://github.com/samvera/hyrax/wiki/Hyrax's-Event-Bus-(Hyrax::Publisher)).
+
 ## Terminology
 
 | Term | Description |

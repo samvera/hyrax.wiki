@@ -24,6 +24,15 @@ The relationships:
 
 #### How to find all works in an admin set?
 
+Admin Set: 
+* has no direct knowledge of works
+* must search for the works using the inverse relationship
+
+The following will find child-collections:
+```
+child_collection_ids = Hyrax.custom_queries.find_child_collection_ids(resource: parent_collection)
+child_collections = Hyrax.custom_queries.find_child_collections(resource: parent_collection)
+```
 
 
 #### How to find the admin set that a work is in?
@@ -50,8 +59,8 @@ Children: have direct link to parent(s) in attribute: `:member_of_collection_ids
 
 The following will find parent-collections:
 ```
-parent_collection_ids = child_collection.member_of_collection_ids
-parent_collections = Hyrax.find_many_by_ids(ids: child_collection.member_of_collection_ids)
+parent_collection_ids = Hyrax.custom_queries.find_parent_collection_ids(resource: child_collection)
+parent_collections = Hyrax.custom_queries.find_parent_collections(resource: child_collection)
 ```
 
 

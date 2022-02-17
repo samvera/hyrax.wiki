@@ -27,7 +27,7 @@ They follow naming conventions SHOULD be followed:
     * /app/controllers/hyrax/dashboard
     * /app/presenters/hyrax/dashboard
     * /app/views/hyrax/dashboard
-* each SHOULD have the same prefix filename (e.g. for collections, they will each start with Collections)  For example:
+* each SHOULD have the same prefix filename (e.g. for collections, they will each start with collections)  For example:
     * collections_controller.rb
     * collections_presenter.rb
     * collections.erb.html

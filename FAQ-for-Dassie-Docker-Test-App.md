@@ -139,6 +139,8 @@ _NOTE: It will take a bit for any output from the test to be shown in the termin
 
 See also [How do I set a breakpoint?](#how-do-i-set-a-breakpoint).
 
+NOTE: Before running these commands, you need to run `docker-compose up`.
+
 **Run all tests**
 
 ```

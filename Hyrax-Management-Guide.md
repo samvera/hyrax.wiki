@@ -14,6 +14,7 @@ The Hyrax Management Guide provides tips for how to manage, customize, and enhan
   * [Image server](#image-server)
   * [Image viewer](#image-viewer)
   * [Temp directories](#temp-directories)
+  * [Stack size](#stack-size)
 * [Translations](#translations)
 * [Workflows](#workflows)
 * [Audiovisual transcoding](#audiovisual-transcoding)
@@ -249,6 +250,16 @@ $ find /tmp -ctime +3 -and -size +1M -delete
 ```
 
 In a production environment, specifics such as the location of the temp directory, how often to clear it, and the age/size of the files to remove are system-dependent, so a proper cleanup strategy should be implemented in consultation with sysadmins and/or devops.
+
+## Stack Size
+
+As your repository grows in size, or if you have a work with very large amounts of child works or filesets, certain operations may encounter an error such as `SystemStackError (stack level too deep)`. This means the default limit set on Ruby's stack size has been exceeded.  Sometimes this type of error indicates a circular loop of logic, but in our case it can occur when recursive code operates on works with many members.
+
+A fix is to raise the limit. 
+
+`RUBY_THREAD_MACHINE_STACK_SIZE=8388608` 
+
+Setting this environment variable will raise the limit considerably from its default of 1048576 as of Ruby 2.7. This variable must be set before the ruby process is started, and therefore outside of the application. Depending on your application's environment, this might be defined in a Dockerfile, or with an Apache + passenger setup in the systemd service definition: `Environment=RUBY_THREAD_MACHINE_STACK_SIZE=83886080`
 
 # Translations
 

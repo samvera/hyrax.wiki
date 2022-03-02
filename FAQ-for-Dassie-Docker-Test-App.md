@@ -55,7 +55,7 @@ docker compose build
 To start the services defined in docker-compose.yml, execute the following from the root of the hyrax app...
 
 ```
-docker compose up
+docker compose up -d
 ```
 
 ***

@@ -1,5 +1,4 @@
-# Frequently Asked Questions
-This is a guide to setting up for hyrax development in the form of a FAQ.
+# Development setup using the Dassie Docker test app
 
 Prerequisites:
 * [What are the prerequisites?](#what-are-the-prerequisites)

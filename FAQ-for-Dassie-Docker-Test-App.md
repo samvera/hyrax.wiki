@@ -49,13 +49,13 @@ _NOTE: These are required for all systems, but if you installed Docker Desktop o
 The images must be built first.  This is done the first time you use a container and again if major changes are made and you want to update the container.  To do this, execute the following from the root of the hyrax app...
 
 ```
-docker compose build
+docker-compose build
 ```
 
 To start the services defined in docker-compose.yml, execute the following from the root of the hyrax app...
 
 ```
-docker compose up -d
+docker-compose up -d
 ```
 
 ***
@@ -64,7 +64,7 @@ docker compose up -d
 To stop the services defined in docker-compose.yml, execute the following from the root of the hyrax app...
 
 ```
-docker compose down
+docker-compose down
 ```
 
 ***
@@ -189,7 +189,7 @@ Type `exit` to end the sh shell when done.
 
 **Through Command Line**
 ```
-docker compose logs app
+docker-compose logs app
 ```
 
 OR
@@ -262,15 +262,15 @@ Generally, after trying each step, start the services back up and see if the pro
 
 After each step, start services with:
 ```
-docker compose up
+docker-compose up
 ```
 
 _NOTE: The following lists commands to execute in the terminal from the root of hyrax.  There are ways to do most of this through Docker Desktop that are not described here._
 
 **restart docker compose**
 ```
-docker compose down
-docker compose up
+docker-compose down
+docker-compose up
 ```
 
 **restart docker**
@@ -283,11 +283,11 @@ Most of the time, this is sufficient to get things working again.
 
 **prune containers**
 
-If all your containers were created by docker compose for hyrax, then there won't be any running after executing the `docker compose down` command.  But if you use docker for other projects, there may be some hanging around that you don't need.  
+If all your containers were created by docker compose for hyrax, then there won't be any running after executing the `docker-compose down` command.  But if you use docker for other projects, there may be some hanging around that you don't need.  
 
 _NOTE: This will delete all stopped containers for all projects, so exercise some caution._
 ```
-docker compose down
+docker-compose down
 docker container prune
 ```
 
@@ -304,7 +304,7 @@ This will list all images.  If a container does not start, you can remove the im
 docker image remove _IMAGE_ID_ .
 ```
 
-If the image is a public image from Docker Hub, then it will be downloaded again when you run `docker compose up`.  If you needed to remove the image for the Hyrax app, then you will need to rebuild the image first using `docker compose build`.
+If the image is a public image from Docker Hub, then it will be downloaded again when you run `docker-compose up`.  If you needed to remove the image for the Hyrax app, then you will need to rebuild the image first using `docker-compose build`.
 
 **Remove Networks**
 
@@ -315,7 +315,7 @@ WARNING! This will remove:
 - all dangling build cache
 
 ```
-docker compose down
+docker-compose down
 docker system prune
 ```
 
@@ -326,7 +326,7 @@ WARNING! This is a last resort.
 - Pruning images will require all images to be down loaded or rebuilt which is time consuming.
 
 ```
-docker compose down
+docker-compose down
 docker container prune
 docker volume prune
 docker image prune -a 

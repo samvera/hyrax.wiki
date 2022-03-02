@@ -1,4 +1,5 @@
 # Frequently Asked Questions
+This is a guide to setting up for hyrax development in the form of a FAQ.
 
 Prerequisites:
 * [What are the prerequisites?](#what-are-the-prerequisites)

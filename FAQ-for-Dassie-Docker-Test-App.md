@@ -32,15 +32,20 @@ Debugging Docker:
 
 #### Docker
 
-**For Mac & Windows:**
+** Installing Docker for Mac & Windows:**
 * (recommended) For Mac & Windows, installing [Docker Desktop](https://docs.docker.com/desktop/) will install the required Docker Engine and Docker Compose.  It provides a Dashboard UI where you can view the state of each container, view of logs for each container, start/restart/stop each container, and more.  You can install Docker Engine and Docker Compose individually if you prefer.  See the links below for other systems.
 
-**For other systems:**
+** Installing Docker for other systems:**
 
 _NOTE: These are required for all systems, but if you installed Docker Desktop on Mac or Windows, these were installed as part of that process._
 
 * (required) Install [Docker Engine with CLI client](https://docs.docker.com/engine/install/)
 * (required) Install [Docker Compose](https://docs.docker.com/compose/install/)
+
+** Configuring Docker **
+Docker Desktop allots 1GB of ram to virtual machines by default. You'll need to increase this to at least 4GB to run the hyrax stack. You may need 8GB to also successfully run the full test suite.
+
+Find the Memory allocation in the Preferences menu under Resources
 
 #### Hyrax
 

@@ -1,8 +1,10 @@
 The Hyrax Development Guide is for people who want to modify Hyrax itself. See the [[Hyrax Management Guide]] for guidance on how to configure and set up a Hyrax-based application.
 
-## Grab an issue
+## Contributing
 
-If you're interested in picking up an issue in Hyrax, feel free to look over the issues marked "ready" in GitHub. When you find an issue you'd like to work on, please assign yourself the issue in GitHub. This is an important step that signals to other developers that you're working on the issue and that they shouldn't pick it up too.
+When you find an issue you'd like to work on, please assign yourself the issue in GitHub. This is an important step that signals to other developers that you're working on the issue and that they shouldn't pick it up too.
+
+As you get started please review the [contributing guidelines](https://github.com/samvera/hyrax/blob/main/CONTRIBUTING.md) for the Samvera community.
 
 ## Setup development environment
 

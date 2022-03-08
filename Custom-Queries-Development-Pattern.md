@@ -1,10 +1,10 @@
 ## Introduction
 
-Custom Queries are extensions to standard Valkyrie Queries.
-
-Reference: [Custom Queries](https://github.com/samvera/valkyrie/wiki/Queries#custom-queries) (Valkyrie documentation)
+In Valkyrie, Custom Queries are adapter-specific additions to standard Valkyrie Queries. They may only exist for one specific adapter. Reference: [Custom Queries](https://github.com/samvera/valkyrie/wiki/Queries#custom-queries) (Valkyrie documentation)
 
 ## In Hyrax
+
+In Hyrax, there are global custom queries registered directly to the Hyrax configuration object and therefore acccessible through `Hyrax.custom_queries`. These use existing Valkyrie queries to provide functionality commonly used throughout a Hyrax app.
 
 ### Code Locations
 

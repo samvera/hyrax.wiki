@@ -16,7 +16,7 @@ This is under construction.  At this time, it is mostly a list of topics to cove
 * [Transactions](https://github.com/samvera/hyrax/wiki/Transactions-Development-Pattern)
 * Search Builders for Blacklight Solr
 * Accessing Solr outside of Blacklight
-* Custom Queries
+* [Custom Queries](https://github.com/samvera/hyrax/wiki/Custom-Queries-Development-Pattern)
 * Abilities and Permissions
 
 

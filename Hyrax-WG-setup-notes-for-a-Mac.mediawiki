@@ -1,0 +1,160 @@
+== Hyrax WG setup notes for a Mac ==
+
+2022/03/10 - Fritz Freiheit
+
+These instructions are for a Mac (macOS Catalina v10.15.7, Quad-Core Intel i5, 16 GB memory)
+
+References:
+* https://github.com/samvera/hyrax/wiki/Hyrax-Development-Guide
+* https://github.com/samvera/hyrax/blob/main/CONTAINERS.md
+* https://github.com/samvera/hyrax/wiki/FAQ-for-Dassie-Docker-Test-App
+
+Note: <code>docker-compose</code> and <code>docker compose</code> are used interchangeably.
+
+* ensure you've got Docker Desktop installed ( https://docs.docker.com/desktop/mac/install/ )
+* using Docker Desktop, check for and perform updates if necessary
+* Increase memory: Docker Desktop --> (gear icon in top bar) --> Preferences --> Resources --> Increase memory to 8GB (this worked for me)
+* select or create a working directory, for this example I'll use: <code>~/github</code>
+* clone hyrax
+<pre>
+cd ~/github
+git clone https://github.com/samvera/hyrax.git
+cd ~/github/hyrax
+git remote add upstream https://github.com/samvera/hyrax.git
+</pre>
+
+=== To run hyrax ===
+Run hyrax app from shell to see log.
+In shell window:
+<pre>
+cd ~/github/hyrax
+docker compose up
+</pre>
+You can also start it from Docker Desktop, but you won't see the log.
+
+When finished, in shell window:
+Control-C, then wait for app to shutdown before <code>docker compose down</code>
+<pre>
+^C
+docker compose down
+</pre>
+You can also stop the app from Docker Desktop.
+
+=== To use hyrax ===
+
+With hyrax app container running, visit: http://localhost:3000/
+
+=== To run rails console ===
+
+With hyrax app container running in separate shell (see above):
+
+In new shell window:
+<pre>
+cd ~/github/hyrax
+docker-compose exec app rails console
+</pre>
+
+Or, start up a shell in the hyrax app container:
+<pre>
+cd ~/github/hyrax
+docker-compose exec -w /app/samvera/hyrax-webapp app sh
+</pre>
+From <code>/app/samvera/hyrax-webapp #</code>
+<pre>
+bundle exec rails console
+</pre>
+
+This will shutdown when the hyrax app container stops.
+
+=== To use byebug ===
+
+Insert into code. The hyrax app container can be running. Usually updates to the code will take affect next time you visit a hyrax page. If it there is a problem, try stopping and restarting the hyrax app container.
+
+To interact with byebug, attach to hyrax-app-1 in a separate shell window:
+<pre>
+cd ~/github/hyrax
+docker attach hyrax-app-1
+</pre>
+Nothing will happen in this window until you visit a page, then the log will echo in the shell window.
+
+=== To run rubocop ===
+
+Start a shell window:
+
+<pre>
+cd ~/github/hyrax
+docker compose exec -w /app/samvera/hyrax-engine app sh
+</pre>
+From <code>/app/samvera/hyrax-engine #</code>
+<pre>
+bundle exec rubocop ./path/to/file
+</pre>
+
+Or all at once:
+<pre>
+docker compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rubocop ./path/to/file"
+</pre>
+
+=== To run a rspec test ===
+
+Start a shell window:
+
+<pre>
+cd ~/github/hyrax
+docker compose exec -w /app/samvera/hyrax-engine app sh
+</pre>
+From <code>/app/samvera/hyrax-engine #</code>
+<pre>
+bundle exec rspec ./path/to/file
+</pre>
+
+To run without the warnings/errors (if it silently fails, rerun without redirecting to <code>/dev/null</code>):
+
+<pre>
+bundle exec rspec 2>/dev/null
+</pre>
+
+=== To run all rspec tests ===
+
+Ensure Docker Desktop will allocate enough memory (see above)
+
+<pre>
+cd ~/github/hyrax
+docker compose exec -w /app/samvera/hyrax-engine app sh
+</pre>
+From <code>/app/samvera/hyrax-engine #</code>
+<pre>
+bundle exec rspec
+</pre>
+
+Or all at once:
+<pre>
+docker-compose exec -w /app/samvera/hyrax-engine app sh -c "bundle exec rspec"
+</pre>
+
+To run without the warnings/errors (if it silently fails, rerun without redirecting to <code>/dev/null</code>):
+
+<pre>
+bundle exec rake rspec 2>/dev/null
+</pre>
+
+=== A few helpful commands ===
+
+* To list running components: <code>docker compose ps</code>
+* To list running apps: <code>docker compose ls</code>
+
+=== Tear down and rebuild Docker container ===
+
+After updating docker to latest and deleting all data/images through the Docker Desktop app.
+* Docker Desktop --> Containers/Apps --> hyrax (trashcan icon)
+Or for the bigger hammer:
+*  Docker Desktop --> (bug icon in top bar) --> Troubleshoot --> "Clean/Purge Data"
+
+<pre>
+docker-compose build --no-cache
+docker compose up
+</pre>
+
+=== Docker Desktop notes ===
+
+If you lose access to Docker Desktop (that is, you can't get to its window anymore), shut it down via the Mac top icon bar, then restart it. It seems to behave better if you shut it down from the Docker Desktop icon in Mac top icon bar.

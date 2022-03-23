@@ -46,3 +46,5 @@
 * [#5509](https://github.com/samvera/hyrax/issues/5509) - Make column titles and order consistent between Collections and Works dashboards
 * [#5538](https://github.com/samvera/hyrax/issues/5538) - Allow dassie app to create resources without files
 * [#5506](https://github.com/samvera/hyrax/issues/5506) - Remove icons from the Works dashboard "actions" dropdown menu
+
+**Full Changelog**: https://github.com/samvera/hyrax/compare/v3.3.0...v3.4.0

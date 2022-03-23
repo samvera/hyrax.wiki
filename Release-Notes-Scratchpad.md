@@ -1,48 +1,42 @@
 # Issue Fixes
 
-* [#5261](https://github.com/samvera/hyrax/issues/5261) - Create default admin set for non-wings adapters
-* [#5272](https://github.com/samvera/hyrax/issues/5272) - Create Collection button missing when collection model is PcdmCollection
-* [#5248](https://github.com/samvera/hyrax/issues/5248) - Remove generated feature tests for AF based work types [solution is not removal but marking test as pending]
-* [#5281](https://github.com/samvera/hyrax/issues/5281) - Newly created Hyrax::PcdmCollection not in dashboard -> collections
-* Fix SerializationError in Regenerate Derivatives task ([#5296](https://github.com/samvera/hyrax/pull/5296))
-
-# Analytics Improvements (PR [#5089](https://github.com/samvera/hyrax/pull/5089))
-
-* [#4564](https://github.com/samvera/hyrax/issues/4564) - Thinking about analytics
-* [#4530](https://github.com/samvera/hyrax/issues/4530) - Analytics Graph is not responsive on mobile devices
-* [#3551](https://github.com/samvera/hyrax/issues/3551) - Work stats page discrepancy in the dates on mouseover for pageviews chart
-* [#2542](https://github.com/samvera/hyrax/issues/2542) - Clarity on what a pageview is and what a download is and how they are generated
-* [#2566](https://github.com/samvera/hyrax/issues/2566) - Single Work Analytics Page 
-* Provide a NullAnalyticsParser if no analytics provider is given ([#5284](https://github.com/samvera/hyrax/pull/5284))
-* Support previous yaml config structure for Analytics ([#5315](https://github.com/samvera/hyrax/pull/5315))
+* [#5471](https://github.com/samvera/hyrax/issues/5471) - Works in mediated workflow not listed as managed works for user with managing role
+* [#2259](https://github.com/samvera/hyrax/issues/2259) - valid_delete? for permission_template_access should allow delete for :view and :deposit access
+* [#1152](https://github.com/samvera/hyrax/issues/1152) - Versioning a file does not alter file name or recharacterize file
+* [#5483](https://github.com/samvera/hyrax/issues/5483) - ArgumentError in CollectionsController #update when updating and saving changes to logos
+* [#1156](https://github.com/samvera/hyrax/issues/1156) - Batch Works Upload screen lacks breadcrumbs
+* [#1065](https://github.com/samvera/hyrax/issues/1065) - Index full place name from geonames
+* [#3269](https://github.com/samvera/hyrax/issues/3269) - Editing works shows location URI instead of location label
 
 # Valkyrie Work
 
-* Valkyrie characterization and File attachment (#5321, #5323, #5324)
-* Add transactions for creating an admin set (connected to issue [#5130](https://github.com/samvera/hyrax/issues/5130)) ([#5268](https://github.com/samvera/hyrax/pull/5268))
-* Add validations for required fields to pcdm_collection_form ([#5274](https://github.com/samvera/hyrax/pull/5274))
-* Test creation of collections when valkyrie resource & fix failures ([#5267](https://github.com/samvera/hyrax/pull/5267))
-* Fix failure to forward to collection edit after create for PcdmCollection ([#5283](https://github.com/samvera/hyrax/pull/5283))
-* check Collection `create_any` permissions based on the configured Collection model class (permissions) (#5273) 
-* Temporarily skip thumbnail for PcdmCollection ([#5287](https://github.com/samvera/hyrax/pull/5287))
-* Fix indexing of RDF Types in ValkyrieFileSetIndexer (#5297)
-* wings: add an error message for a wings/fedora-specific error (#5322)
-
-# Documentation Improvements
-
-* Adding to troubleshooting section ([#5262](https://github.com/samvera/hyrax/pull/5262))
-* Add a list of actions that Hyrax::Ability defines rules for ([#5260](https://github.com/samvera/hyrax/pull/5260))
-
-# Helm Chart Improvements
-* Update Solr version to 8.11.1 in Chart ([#5302](https://github.com/samvera/hyrax/pull/5302))
+* [#5380](https://github.com/samvera/hyrax/issues/5380) - Always uses AdminSet even if configured to use Hyrax::Administrative set
+* [#5408](https://github.com/samvera/hyrax/issues/5408) - Hyrax::AdministrativeSets fail to be listed on Dashboard->Collections
+* [#5409](https://github.com/samvera/hyrax/issues/5409) - Sharing tab for Collection edit form fails to load when using PcdmCollection
+* [#5450](https://github.com/samvera/hyrax/issues/5450) - Cannot change admin set when using AdministrativeSets
+* [#5446](https://github.com/samvera/hyrax/issues/5446) - adding a Monograph work to a collection does not appear to complete
+* [#5465](https://github.com/samvera/hyrax/issues/5465) - if validation fails when saving edit work changeset, undefined method `human_readable_type' for false:FalseClass is raised
+* [#5466](https://github.com/samvera/hyrax/issues/5466) - if transaction fails when saving edit work changeset, value! was called on Failure exception was raised
+* [#5480](https://github.com/samvera/hyrax/issues/5480) - image file in Items section of work show page is a link instead of a title
+* [#5512](https://github.com/samvera/hyrax/issues/5512) - batch delete works fails with unknown keyword :use_valkyrie with non-wings adapters
+* [#5463](https://github.com/samvera/hyrax/issues/5463) - Searches with collections in results are failing
+* [#5464](https://github.com/samvera/hyrax/issues/5464) - Editing Collection Type fails
+* [#5470](https://github.com/samvera/hyrax/issues/5470) - Bug: ActionController::InvalidAuthenticityToken in Hyrax::Dashboard::CollectionsController#update when updating banner
+* [#5460](https://github.com/samvera/hyrax/issues/5460) - Embargoes and leases cannot be selected on new work form
+* [#5447](https://github.com/samvera/hyrax/issues/5447) - undefined method :new_record? when loading new form for Monograph
+* [#4788](https://github.com/samvera/hyrax/issues/4788) - Hyrax::Works do not show thumbnail in Dashboard -> Works
+* [#5462](https://github.com/samvera/hyrax/issues/5462) - Editing a parent work displays a "NoMethodError in Hyrax::GenericWorks#edit" error message
+* [#5457](https://github.com/samvera/hyrax/issues/5457) - Works deposited via proxy are always set to private visibility
+* [#5449](https://github.com/samvera/hyrax/issues/5449) - Add to Collection: undefined method `find' for Hyrax::PcdmCollection:Class
+* [#5545](https://github.com/samvera/hyrax/issues/5545) - Enable removing a child Valkyrie resource from a parent Valkyrie resource
+* [#5551](https://github.com/samvera/hyrax/issues/5551) - Can't find child work from Valkyrie resource edit page
+* [#5452](https://github.com/samvera/hyrax/issues/5452) - citation button on work show page displays "NoMethodError in Hyrax::CitationsController#work" error
+* [#5557](https://github.com/samvera/hyrax/issues/5557) - Move depositor change propagation to a new background job
+* [#5497](https://github.com/samvera/hyrax/issues/5497) - Hyrax::AdministrativeSet shows 0 Total Items and No entries found under Works in This Set when it has works
 
 # Other
 
-* make the member presenter factory for WorkShowPresenter configurable (#5265)
-* Adds workflow to trigger nurax deploy on push ([#5253](https://github.com/samvera/hyrax/pull/5253))
-* Do not get all collections for dashboard ([#5325](https://github.com/samvera/hyrax/pull/5325))
-* Fix dashboard/my/collections when default admin set table doesn’t exist ([#5328 ](https://github.com/samvera/hyrax/pull/5328))
-* Reduce usage of `SearchBuilder#where` (replace with `#with` in some QA services) (#5312)
-* Pass through `Hyrax::Controller#search_builder_class` and `#repository` for Blacklight 7 compatibility (#5306)
-* Add `#blacklight_config` to `Hyrax::RestrictionService` (#5306)
-* don't attempt to save `AF::WithMetadataMetadataNode#file_hash`, which is an internal property for fcrepo (#5320)
+* [#5502](https://github.com/samvera/hyrax/issues/5502) - Update the "New Collection" button label to be "Add new collection" and fix translations
+* [#5509](https://github.com/samvera/hyrax/issues/5509) - Make column titles and order consistent between Collections and Works dashboards
+* [#5538](https://github.com/samvera/hyrax/issues/5538) - Allow dassie app to create resources without files
+* [#5506](https://github.com/samvera/hyrax/issues/5506) - Remove icons from the Works dashboard "actions" dropdown menu

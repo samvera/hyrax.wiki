@@ -5,6 +5,7 @@
 
 # Deprecations
 
+* ProxyDepositListener was deprecated. ([PR 5550](https://github.com/samvera/hyrax/pull/5550))
 * Deprecates ContentDepositorChangeEventJob which called ChangeContentDepositorService, replacing them with a service that does the work and then backgrounds the event logging. ([PR 5553](https://github.com/samvera/hyrax/pull/5553))
 * Deprecate PermissionTemplate#reset_access_controls, use PermissionTemplate#reset_access_controls_for instead ([PR 5410](https://github.com/samvera/hyrax/pull/5410))
 

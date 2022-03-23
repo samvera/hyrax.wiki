@@ -3,8 +3,9 @@
 * ProxyDepositListener was deprecated. This listener is now a no-op. To retain functionality ensure that DefaultMiddlewareStack is configured to use Hyrax::Actors::TransferRequestActor. ([PR 5550](https://github.com/samvera/hyrax/pull/5550))
 * A work's location metadata field now displays a full label (e.g. city, state, country) when Geonames is enabled. ([PR 5493](https://github.com/samvera/hyrax/pull/5493))
 
-# Issue Fixes
+# Bug Fixes
 
+* Fix for Javascript error in Analytics when no analytics provider set up ([PR 5523](https://github.com/samvera/hyrax/pull/5523))
 * [#5471](https://github.com/samvera/hyrax/issues/5471) - Works in mediated workflow not listed as managed works for user with managing role
 * [#2259](https://github.com/samvera/hyrax/issues/2259) - valid_delete? for permission_template_access should allow delete for :view and :deposit access
 * [#1152](https://github.com/samvera/hyrax/issues/1152) - Versioning a file does not alter file name or recharacterize file

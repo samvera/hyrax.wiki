@@ -1,7 +1,7 @@
 # Changes to note when upgrading
 
 * Geonames updates ([PR 5493](https://github.com/samvera/hyrax/pull/5493) for guidance)
-* Proxy transfer change info [still needed]
+* ProxyDepositListener was deprecated. This listener is now a no-op. To retain functionality ensure that DefaultMiddlewareStack is configured to use Hyrax::Actors::TransferRequestActor. ([PR 5550](https://github.com/samvera/hyrax/pull/5550))
 
 # Issue Fixes
 

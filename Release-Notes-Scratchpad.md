@@ -1,3 +1,8 @@
+# Changes to note when upgrading
+
+* Geonames updates ([PR 5493](https://github.com/samvera/hyrax/pull/5493) for guidance)
+* Proxy transfer change info [still needed]
+
 # Issue Fixes
 
 * [#5471](https://github.com/samvera/hyrax/issues/5471) - Works in mediated workflow not listed as managed works for user with managing role

@@ -1,12 +1,11 @@
 # Release Highlights
 
-* ProxyDepositListener was deprecated. This listener is now a no-op. To retain functionality ensure that DefaultMiddlewareStack is configured to use Hyrax::Actors::TransferRequestActor. ([PR 5550](https://github.com/samvera/hyrax/pull/5550))
-* Deprecates ContentDepositorChangeEventJob which called ChangeContentDepositorService, replacing them with a service that does the work and then backgrounds the event logging. ([PR 5553](https://github.com/samvera/hyrax/pull/5553))
 * A work's location metadata field now displays a full label (e.g. city, state, country) when Geonames is enabled. ([PR 5493](https://github.com/samvera/hyrax/pull/5493))
 
 # Deprecations
 
 * ProxyDepositListener was deprecated. This listener is now a no-op. To retain functionality ensure that DefaultMiddlewareStack is configured to use Hyrax::Actors::TransferRequestActor. ([PR 5550](https://github.com/samvera/hyrax/pull/5550))
+* Deprecates ContentDepositorChangeEventJob which called ChangeContentDepositorService, replacing them with a service that does the work and then backgrounds the event logging. ([PR 5553](https://github.com/samvera/hyrax/pull/5553))
 * Deprecate PermissionTemplate#reset_access_controls, use PermissionTemplate#reset_access_controls_for instead ([PR 5410](https://github.com/samvera/hyrax/pull/5410))
 
 # Bug Fixes

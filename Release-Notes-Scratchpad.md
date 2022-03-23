@@ -12,6 +12,7 @@
 # Bug Fixes
 
 * Fix for Javascript error in Analytics when no analytics provider set up ([PR 5523](https://github.com/samvera/hyrax/pull/5523))
+* [#5470](https://github.com/samvera/hyrax/issues/5470) - Bug: ActionController::InvalidAuthenticityToken in Hyrax::Dashboard::CollectionsController#update when updating banner
 * [#5471](https://github.com/samvera/hyrax/issues/5471) - Works in mediated workflow not listed as managed works for user with managing role
 * [#2259](https://github.com/samvera/hyrax/issues/2259) - valid_delete? for permission_template_access should allow delete for :view and :deposit access
 * [#1152](https://github.com/samvera/hyrax/issues/1152) - Versioning a file does not alter file name or recharacterize file
@@ -36,7 +37,6 @@
 * [#5512](https://github.com/samvera/hyrax/issues/5512) - batch delete works fails with unknown keyword :use_valkyrie with non-wings adapters
 * [#5463](https://github.com/samvera/hyrax/issues/5463) - Searches with collections in results are failing
 * [#5464](https://github.com/samvera/hyrax/issues/5464) - Editing Collection Type fails
-* [#5470](https://github.com/samvera/hyrax/issues/5470) - Bug: ActionController::InvalidAuthenticityToken in Hyrax::Dashboard::CollectionsController#update when updating banner
 * [#5460](https://github.com/samvera/hyrax/issues/5460) - Embargoes and leases cannot be selected on new work form
 * [#5447](https://github.com/samvera/hyrax/issues/5447) - undefined method :new_record? when loading new form for Monograph
 * [#4788](https://github.com/samvera/hyrax/issues/4788) - Hyrax::Works do not show thumbnail in Dashboard -> Works

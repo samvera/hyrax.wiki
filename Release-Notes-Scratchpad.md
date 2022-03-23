@@ -47,4 +47,9 @@
 
 * [#5538](https://github.com/samvera/hyrax/issues/5538) - Allow dassie app to create resources without files
 
+# Docker Container Updates
+
+* Update FITS ([PR 5416](https://github.com/samvera/hyrax/pull/5416))
+* Fix nokogiri on arm64 alpine ([PR 5414](https://github.com/samvera/hyrax/pull/5414))
+
 **Full Changelog**: https://github.com/samvera/hyrax/compare/v3.3.0...v3.4.0

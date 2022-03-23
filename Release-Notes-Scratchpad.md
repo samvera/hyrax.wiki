@@ -2,6 +2,7 @@
 
 * ProxyDepositListener was deprecated. This listener is now a no-op. To retain functionality ensure that DefaultMiddlewareStack is configured to use Hyrax::Actors::TransferRequestActor. ([PR 5550](https://github.com/samvera/hyrax/pull/5550))
 * A work's location metadata field now displays a full label (e.g. city, state, country) when Geonames is enabled. ([PR 5493](https://github.com/samvera/hyrax/pull/5493))
+* Improved consistency in UI labeling on Dashboard ([PR 5500](https://github.com/samvera/hyrax/pull/5500), [PR 5508](https://github.com/samvera/hyrax/pull/5508), [PR 5510](https://github.com/samvera/hyrax/pull/5510), [PR 5527](https://github.com/samvera/hyrax/pull/5527))
 
 # Deprecations
 

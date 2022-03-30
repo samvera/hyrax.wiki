@@ -1,5 +1,9 @@
 <!-- Release notes generated using configuration in .github/release.yml at main -->
 
+## Release Highlights
+* Fixes bug from 3.4.0 where sub-collections could not be created from collections page - https://github.com/samvera/hyrax/issues/5492
+* Adds ability to generate data seeds for local development environment - progress on https://github.com/samvera/hyrax/issues/5351
+
 ## What's Changed
 ### New Features
 * add infrastructure for clearing repository and running seeds - https://github.com/samvera/hyrax/pull/5472

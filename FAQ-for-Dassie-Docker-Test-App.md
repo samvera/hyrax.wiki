@@ -88,7 +88,7 @@ http://localhost:3000
 
 There is a predefined admin user: 
 * username: `admin@example.com`
-* password: _defined in `.dassie/db/seeds.rb`
+* password: _defined in `app/utils/hyrax/test_data_seeders/user_seeder.rb`
 
 ***
 ### How can I log in as a basic user?
@@ -96,7 +96,7 @@ There is a predefined admin user:
 There are two predefined basic users: 
 * username: `basic_user@example.com`
 * username: `another_user@example.com`
-* password: _defined in `.dassie/db/seeds.rb`
+* password: _defined in `app/utils/hyrax/test_data_seeders/user_seeder.rb`
 
 *** 
 ### How do I set a breakpoint?

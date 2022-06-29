@@ -4,7 +4,11 @@ In Valkyrie, Custom Queries are adapter-specific additions to standard Valkyrie 
 
 ## In Hyrax
 
-In Hyrax, there are global custom queries registered directly to the Hyrax configuration object and therefore acccessible through `Hyrax.custom_queries`. These use existing Valkyrie queries to provide functionality commonly used throughout a Hyrax app.
+Hyrax provides a number of custom queries intended for use with its metadata adapter's query service (`Hyrax.query_service`). 
+
+These queries are used throughout Hyrax's internals, so an implementation is **required** in order to use a new metadata adapter with Hyrax. For this reason, we provide default implementations of each of these queries that use only core Valkyrie queries. These implementations guarantee compatibility for all Valkyrie adapters that provide the core queries, but aren't intended to be high performance implementations. Hyrax **may** provide adapter specific implementations of these queries optimiezed for specific adapters (e.g. it does so for `Wings`); when it does so, we consider that adapter "supported". Applications considering using an unsupported adapter should evaluate the custom query implementations with their own performance needs in mind and, if appropriate, implement their own versions of these queries. 
+
+`Hyrax.custom_queries` is aliased to `Valkyrie.config.metadata_adapter.query_service.custom_queries` for convenience.
 
 ### Code Locations
 

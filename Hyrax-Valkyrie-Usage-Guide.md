@@ -99,6 +99,8 @@ The default [Valkyrie Queries](https://github.com/samvera/valkyrie/wiki/Queries)
 
 `Hyrax` extends Valkyrie by adding a number of ["custom queries"](https://github.com/samvera/valkyrie/wiki/Queries#custom-queries). We *always* ship custom queries with a base implementation in terms of the base Valkyrie queries. This ensures compatibility across adapters, while optimized versions are provided on a per-adapter basis.
 
+For information about custom query development, see: https://github.com/samvera/hyrax/wiki/Custom-Queries-Development-Pattern
+
 #### *Navigators*
 
 There are classes of ["custom queries"](https://github.com/samvera/valkyrie/wiki/Queries#custom-queries) in Valkyrie that allow for navigation from a resource to children collections, filesets, works, etc. These classes are called Navigators, and in a Wings/Hyrax context they allow you to conveniently navigate [PCDM-based](https://github.com/samvera/hydra-pcdm) models.

@@ -2,7 +2,7 @@ Here are the steps to upgrade from Hyrax 3.x to Hyrax 4 (beta). During beta we w
 
 ## Upgrade instructions - Getting started
 
-* update gem file to v4.0.0.beta1
+* update Gemfile to `v4.0.0.beta1`
 * run `bundle update`
 
 ## Share upgrade experience

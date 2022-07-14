@@ -15,6 +15,9 @@ The topics (aka 'channels' or 'event types') Hyrax supports are:
 | 'batch.created' |  |  3.0.0 |
 | 'collection.membership.updated' | | 3.2.0 |
 | 'collection.metadata.updated' | | 3.2.0 |
+| 'file.characterized' | | 3.5.0 |
+| 'file.downloaded' | | 3.3.0 |
+| 'file.metadata.updated' | | 3.4.0 |
 | 'file.set.audited' | | 3.0.0 |
 | 'file.set.attached' | | 3.0.0 |
 | 'file.set.url.imported' | | 3.0.0 |

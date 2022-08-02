@@ -24,3 +24,4 @@ Welcome to the Hyrax wiki! This wiki gathers documentation as the community trie
 * [[Domain Terms tables]]
 * [[Production-Installation-Overview]]
 * [[Troubleshooting Migration from 2.0.x to 2.1.0]]
+* [[Upgrade Hyrax 3.x to Hyrax 4]]

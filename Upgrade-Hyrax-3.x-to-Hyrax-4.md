@@ -13,7 +13,7 @@ These instructions are based on [updating nurax](https://github.com/curationexpe
   * If this command takes an abnormally long time to complete, try deleting `Gemfile.lock` and retry.
 * Update `app/assets/javascripts/application.js` as follows:
   * Change `//= require jquery` to `//= require jquery3`
-  * Change `//= require jquery_ujs` to `//= require rails-ujs`
+  * Change `//= require jquery_ujs` to `//= require rails-ujs` (Note the hyphen)
   * Change `//= require dataTables/jquery.dataTables` to `//= require jquery.dataTables`
   * Change `//= require dataTables/bootstrap/3/jquery.dataTables.bootstrap` to `//= require dataTables.bootstrap4`
   * Add these three lines after `//= require rails-ujs`:

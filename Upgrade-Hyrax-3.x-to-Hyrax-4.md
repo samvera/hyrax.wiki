@@ -15,7 +15,14 @@ These instructions are based on [updating nurax](https://github.com/curationexpe
   * Change `//= require jquery_ujs` to `//= require rails-ujs`
   * Change `//= require dataTables/jquery.dataTables` to `//= require jquery.dataTables`
   * Change `//= require dataTables/bootstrap/3/jquery.dataTables.bootstrap` to `//= require dataTables.bootstrap4`
-* Update `app/assets/javascripts/application.css` as follows:
+  * Add these three lines after `//= require rails-ujs`:
+
+        //= require popper
+        //= require twitter/typeahead
+        //= require bootstrap
+
+  * Add `//= require blacklight_gallery` after `//= require blacklight/blacklight`
+* Update `app/assets/stylesheets/application.css` as follows:
   * Change `*= require dataTables/bootstrap/3/jquery.dataTables.bootstrap` to `*= require dataTables.bootstrap4`
 * Update `app/assets/stylesheets/hyrax.scss` as follows:
   * Remove `@import "bootstrap-sprockets";` 

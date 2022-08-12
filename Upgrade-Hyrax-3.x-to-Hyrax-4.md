@@ -5,7 +5,8 @@ Here are the steps to upgrade from Hyrax 3.x to Hyrax 4 (beta). During beta we w
 These instructions are based on [updating nurax](https://github.com/curationexperts/nurax/pull/424/files) to hyrax 4.0.
 
 * Update Gemfile to specify these gems:
-  * `gem hyrax, '~> v4.0.0'`
+  * `gem 'rails', '~> 6.0.5'
+  * `gem 'hyrax', '~> 4.0'`
   * `gem 'sass-rails', '~> 6.0'`
   * `gem 'bootstrap', '~> 4.0'`
 * run `bundle update`

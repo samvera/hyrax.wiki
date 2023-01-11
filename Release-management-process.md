@@ -22,4 +22,4 @@ Then try again.
 
 ## Help
 
-Ask [tamsin johnson](https://github.com/no-reply) (Hyrax tech lead) if you need help with, or have questions about, any of the steps in the release management process.
+Ask [Daniel Pierce](https://github.com/dlpierce) (Hyrax tech lead) if you need help with, or have questions about, any of the steps in the release management process.

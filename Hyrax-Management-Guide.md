@@ -258,7 +258,9 @@ As your repository grows in size, or if you have a work with very large amounts 
 
 A fix is to raise the limit. 
 
-`RUBY_THREAD_MACHINE_STACK_SIZE=8388608` 
+`RUBY_THREAD_MACHINE_STACK_SIZE=8388608`
+
+`RUBY_THREAD_VM_STACK_SIZE=8388608`
 
 Setting this environment variable will raise the limit considerably from its default of 1048576 as of Ruby 2.7. This variable must be set before the ruby process is started, and therefore outside of the application. Depending on your application's environment, this might be defined in a Dockerfile, or with an Apache + passenger setup in the systemd service definition: `Environment=RUBY_THREAD_MACHINE_STACK_SIZE=83886080`
 

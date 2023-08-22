@@ -3,10 +3,10 @@ This is a guide for migrating Hyrax applications from version 4 to version 5. If
 # Upgrade Instructions
 
 ## Hyrax 5 Breaking Changes
-* 
+* https://github.com/samvera/hyrax/pull/6167
 
 ## Upgrade Steps
-1. 
+1. Replace any references to `object.file.updated` with `file.updated` (https://github.com/samvera/hyrax/pull/6167)
 
 # Data Migration
 TBD

@@ -8,9 +8,9 @@ As you get started please review the [contributing guidelines](https://github.co
 
 ## Setup development environment
 
-Since Hyrax is a Rails engine, in order to develop/test new Hyrax UI features you'll want to test/demo Rails application (based on Hyrax). Hyrax comes with two ways of setting up a test application which can be used for this purpose. Each has its own detailed guide:
+Since Hyrax is a Rails engine, in order to develop/test new Hyrax UI features you'll want to test/demo Rails application (based on Hyrax). Hyrax uses Docker to set up a test application which can be used for this purpose:
 * [Development setup using the Dassie Docker test app](https://github.com/samvera/hyrax/wiki/FAQ-for-Dassie-Docker-Test-App)
-* [Development setup using Engine Cart and Solr Fedora wrapper](https://github.com/samvera/hyrax/wiki/Development-setup-using-Engine-Cart-and-Solr---Fedora-wrapper)
+
 
 ## Run the test suite
 

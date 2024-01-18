@@ -2,6 +2,8 @@
 ----
 _NOTE: At this writing, all links are to code in Release 3.3.0._
 
+For a walk through of transactions, see https://github.com/samvera-labs/transitioning-to-valkyrie-workshop and the [transaction exercise  solution](https://github.com/samvera-labs/transitioning-to-valkyrie-workshop/commit/bcab2bb8f65078e88395c68f72be00e7ffad57ec).
+
 # Transactions
 
 ## General Overview

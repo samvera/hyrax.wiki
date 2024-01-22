@@ -16,7 +16,7 @@ gem “okcomputer"
 run bundle update
 ```
 
-1. Run Rails DB Migrations:
+2. Run Rails DB Migrations:
 
 rails hyrax:install:migrations
 
@@ -26,18 +26,18 @@ If you have any Solrizer calls in your overwrites or test you will need to repla
 ActiveFedora::Indexing
 ```
 
-1. Universal Viewer switching to YARN
+3. Universal Viewer switching to YARN
 
 ```
 yarn install or rake assets:precompile
 ```
 
-1. If you use RIIIF you will need to adjust initializer
+4. If you use RIIIF you will need to adjust initializer
 ```
 config/initializers/hyrax.rb
 config.iiif_image_url_builder = lambda do |file_id, base_url, size, format|
 ```
-1. TinyMCE Config File
+5. TinyMCE Config File
 ```
 Remove link from the call.
 ```

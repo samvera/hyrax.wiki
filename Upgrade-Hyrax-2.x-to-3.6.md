@@ -11,7 +11,8 @@ gem 'active-fedora’
 gem 'hyrax', '3.0.0'
 gem 'dry-monads', '1.4.0' 
 gem 'puma', '~> 5.6'
-gem 'psych', '< 4'
+gem 'psych', '< 4’
+gem “okcomputer"
 run bundle update
 ```
 
@@ -35,6 +36,10 @@ yarn install or rake assets:precompile
 ```
 config/initializers/hyrax.rb
 config.iiif_image_url_builder = lambda do |file_id, base_url, size, format|
+```
+1. TinyMCE Config File
+```
+Remove link from the call.
 ```
 
 

@@ -5,7 +5,7 @@ Upgrade instructions - Getting started
 These instructions are based on [release notes](https://github.com/samvera/hyrax/releases/tag/v3.0.0) to hyrax 3.6.
 
 1. Update Gemfile to specify these gems:
-
+```
 gem ‘bundler' 
 gem 'active-fedora’
 gem 'hyrax', '3.0.0'
@@ -13,7 +13,7 @@ gem 'dry-monads', '1.4.0'
 gem 'puma', '~> 5.6'
 gem 'psych', '< 4'
 run bundle update
-
+```
 
 1. Run Rails DB Migrations:
 

@@ -17,12 +17,10 @@ run bundle update
 ```
 
 2. Run Rails DB Migrations:
-
-rails hyrax:install:migrations
-
-If you have any Solrizer calls in your overwrites or test you will need to replace them with
-
 ```
+rails hyrax:install:migrations
+```
+If you have any Solrizer calls in your overwrites or test you will need to replace them with
 ActiveFedora::Indexing
 ```
 

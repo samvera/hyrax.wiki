@@ -74,6 +74,7 @@ end
      1. Alternative_Title
      1. Multiple v Singular
 
+If you overwrite this file : app/models/concerns/hyrax/basic_metadata.rb you will need to add in these new Basic Fields
 
 Share upgrade experience
 

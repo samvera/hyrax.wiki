@@ -36,7 +36,10 @@ config.iiif_image_url_builder = lambda do |file_id, base_url, size, format|
 ```
 Remove link from the call.
 ```
-6. View Overwrites
+
+6.  Using Diff Checkers and the Hyku left_v_right script : [https://raw.githubusercontent.com/scientist-softserv/hyku-tools/main/bin/left_v_right](https://raw.githubusercontent.com/scientist-softserv/hyku-tools/main/bin/left_v_right).  You can identify which files are only in the application, which files are only in the engine, and which files are in both. [https://github.com/scientist-softserv/hyku-tools#reviewing-repositories](https://github.com/scientist-softserv/hyku-tools#reviewing-repositories)
+
+7. View Overwrites
 In many of our institutions we have view overwrites that make calls to methods that are no longer there.
 ```
 def create_work_presenter
@@ -64,6 +67,13 @@ module Hyrax
    end
 end
 ```
+
+8. Metadata Overwrites
+     1. Rights_Notes
+     1. Abstract
+     1. Alternative_Title
+     1. Multiple v Singular
+
 
 Share upgrade experience
 

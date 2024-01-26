@@ -60,6 +60,10 @@ i.e.
 
 8. Metadat Views for Multi_Value : The form views and edit_record fields need to be refactored to account for the new multi_value syntax.  Multi-value should be moved into input_html.
 
+app/views/records/edit_fields/_abstract.html.erb
+app/views/records/edit_fields/_right_notes.html.erb
+app/views/hyrax/base/_form.html.erb
+
 ```
 <%= f.input key, input_html: { class: 'form-control', autocomplete: 'on', multiple: true }, required: f.object.required?(key) %> 
 

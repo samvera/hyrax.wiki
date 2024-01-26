@@ -17,6 +17,7 @@ run bundle update
 rails hyrax:install:migrations
 If you have any Solrizer calls in your overwrites or test you will need to replace them with
 ActiveFedora::Indexing
+ActiveFedora.index_field_mapper
 ```
 
 3. Universal Viewer switching to YARN

@@ -1,5 +1,3 @@
-Here are the steps to upgrade from Hyrax 2.x to Hyrax 3.6 
-
 These instructions are based on [release notes](https://github.com/samvera/hyrax/releases/tag/v3.0.0) to hyrax 3.6.
 
 1. Update Gemfile to specify these gems:

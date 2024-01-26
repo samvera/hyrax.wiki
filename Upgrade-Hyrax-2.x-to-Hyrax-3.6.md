@@ -51,30 +51,30 @@ def create_work_presenter
   end
 ```
 
-This method was added to all the required controllers Homepage, User, Static, Catalog, ClassifyConcern.  Something like this
+in our toolbar view we pointed to the Hyrax Name Space instead of the ruby method.
 ```
-require Hyrax::Engine.root.join('app/controllers/hyrax/users_controller.rb')
-module Hyrax
-  class UsersController < ApplicationController
-    include Blacklight::SearchContext
-    def user_work_count(user)
-      Hyrax::WorkRelation.new.where(DepositSearchBuilder.depositor_field => user.user_key).count
-    end
-
-    def create_work_presenter
-      Hyrax::SelectTypeListPresenter.new(current_user)
-    end
-   end
-end
+i.e.
+<% if Hyrax::SelectTypeListPresenter.new(current_user).many? %> instead of
+<% if create_work_presenter.many? %>
 ```
 
-8. Metadata Overwrites
+8. Metadat Views for Multi_Value : The form views and edit_record fields need to be refactored to account for the new multi_value syntax.  Multi-value should be moved into input_html.
+
+```
+
+<%= f.input key, as: :multi_value, input_html: { class: 'form-control', autocomplete: 'on' }, required: f.object.required?(key) %> 
+<%= f.input key, input_html: { class: 'form-control', autocomplete: 'on', multiple: true }, required: f.object.required?(key) %>
+
+```
+
+9. Metadata Overwrites 
+If you overwrite this file : app/models/concerns/hyrax/basic_metadata.rb you will need to add in these new Basic Fields
      1. Rights_Notes
      1. Abstract
      1. Alternative_Title
      1. Multiple v Singular
 
-If you overwrite this file : app/models/concerns/hyrax/basic_metadata.rb you will need to add in these new Basic Fields
+
 
 Share upgrade experience
 

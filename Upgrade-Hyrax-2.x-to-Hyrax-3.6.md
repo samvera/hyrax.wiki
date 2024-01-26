@@ -54,16 +54,14 @@ def create_work_presenter
 in our toolbar view we pointed to the Hyrax Name Space instead of the ruby method.
 ```
 i.e.
-<% if Hyrax::SelectTypeListPresenter.new(current_user).many? %> instead of
+<% if Hyrax::SelectTypeListPresenter.new(current_user).many? %> INSTEAD OF
 <% if create_work_presenter.many? %>
 ```
 
 8. Metadat Views for Multi_Value : The form views and edit_record fields need to be refactored to account for the new multi_value syntax.  Multi-value should be moved into input_html.
 
 ```
-
-<%= f.input key, as: :multi_value, input_html: { class: 'form-control', autocomplete: 'on' }, required: f.object.required?(key) %> 
-<%= f.input key, input_html: { class: 'form-control', autocomplete: 'on', multiple: true }, required: f.object.required?(key) %>
+<%= f.input key, input_html: { class: 'form-control', autocomplete: 'on', multiple: true }, required: f.object.required?(key) %> INSTEAD OF <%= f.input key, as: :multi_value, input_html: { class: 'form-control', autocomplete: 'on' }, required: f.object.required?(key) %> 
 
 ```
 

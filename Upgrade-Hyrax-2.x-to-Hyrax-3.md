@@ -79,7 +79,10 @@ If you overwrite this file : app/models/concerns/hyrax/basic_metadata.rb you wil
      1. Alternative_Title
      1. Multiple v Singular
 
-
+10. Database Sipity
+```
+SQLite3::ConstraintException: UNIQUE constraint failed: sipity_entities.proxy_for_global_id: INSERT INTO "sipity_entities" ("proxy_for_global_id", "workflow_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)
+```
 
 Share upgrade experience
 

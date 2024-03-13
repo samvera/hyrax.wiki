@@ -8,7 +8,10 @@ gem 'hyrax', '3.0.0'
 gem 'dry-monads', '1.4.0' 
 gem 'puma', '~> 5.6'
 gem 'psych', '< 4’
-gem “okcomputer"
+gem “okcomputer”
+# Needed for solr_wrapper to run x86_darwin architecture
+gem 'http', '5.1.0'
+gem 'llhttp-ffi', '0.4.0' # 0.5.0 is broken for x86_darwin architecture
 run bundle update
 ```
 

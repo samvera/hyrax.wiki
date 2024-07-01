@@ -44,3 +44,4 @@ Depending on the amount of customization present in your hyrax application, more
 ## Share upgrade experience
 
 * Report on steps you took in addition to the above instructions
+* [Fulcrum's Hyrax 3.5 to 4.0 Upgrade Notes](https://docs.google.com/document/d/1yyIaa8ur6U2te3pMPW3VoLjyRgxwEm6NERK6DqHyUMU/edit)

@@ -88,6 +88,9 @@ SQLite3::ConstraintException: UNIQUE constraint failed: sipity_entities.proxy_fo
 ```
 Solution :  Make sure that you are using the current middleware configuration file.  Our institution was doing a full overwrite of the app/services/hyrax/default_middleware_stack.rb. This file changed from 2.9.6 to 3.6.
 
+11.  Universal Viewer Yarn Install
+
+
 Share upgrade experience
 
 Report on steps you took in addition to the above instructions

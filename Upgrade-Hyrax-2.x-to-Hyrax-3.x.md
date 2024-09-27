@@ -86,6 +86,7 @@ If you overwrite this file : app/models/concerns/hyrax/basic_metadata.rb you wil
 ```
 SQLite3::ConstraintException: UNIQUE constraint failed: sipity_entities.proxy_for_global_id: INSERT INTO "sipity_entities" ("proxy_for_global_id", "workflow_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)
 ```
+Solution :  Make sure that you are using the current middleware configuration file.  Our institution was doing a full overwrite of the app/services/hyrax/default_middleware_stack.rb. This file changed from 2.9.6 to 3.6.
 
 Share upgrade experience
 

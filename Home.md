@@ -3,7 +3,7 @@ Welcome to the Hyrax wiki! This wiki gathers documentation as the community trie
 # Installation
 * [[Environment Setup]]
 * [[Production Installation]]
-      * [[Making Admin Users in Hyrax]]
+    * [[Making Admin Users in Hyrax]]
         * [[Understanding Admin Sets Participants]]
     * [[Background Workers]]
         * [[Using Sidekiq with Hyrax]] (*recommended*)

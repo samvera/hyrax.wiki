@@ -3,22 +3,20 @@ Welcome to the Hyrax wiki! This wiki gathers documentation as the community trie
 # Installation
 * [[Environment Setup]]
 * [[Production Installation]]
-    * [[Production-Installation-Overview]]
-    * [[Making Admin Users in Hyrax]]
+      * [[Making Admin Users in Hyrax]]
         * [[Understanding Admin Sets Participants]]
     * [[Background Workers]]
         * [[Using Sidekiq with Hyrax]] (*recommended*)
         * [[Using Resque with Hyrax]]
     * [[Customizing Actors]]
+    * [[Access Controls and Visibility]]
     * [[Backup and Restoration]]
 * [[Development Installation]]
 * [[Docker Configuration]]
-    * [[FAQ for Dassie Docker Test App]]
-
+  
 # Configuration
 * [[Initial Configuration]]
 * [[Storage Options]]
-    * [[Hyrax Valkyrie Usage Guide]]
 * [[Authentication Integration]]
 * [[Search Configuration]]
 
@@ -26,6 +24,7 @@ Welcome to the Hyrax wiki! This wiki gathers documentation as the community trie
 * [[Creating Custom Work Types]]
 * [[Customizing Metadata]]
 * [[UI/UX Customization]]
+* [[Notifications and Messages]]
 
 # APIs and Integration
 * [[API Reference]]

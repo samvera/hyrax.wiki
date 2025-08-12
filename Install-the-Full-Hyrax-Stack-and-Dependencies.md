@@ -1,5 +1,3 @@
-# Install the-Full Hyrax Stack and Dependencies
-
 ## Table of Contents
 
 * [Introduction](#introduction)

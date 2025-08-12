@@ -1,5 +1,3 @@
-# In depth Docker and Hyrax Image FAQ
-
 Prerequisites:
 * [What are the prerequisites?](#what-are-the-prerequisites)
 

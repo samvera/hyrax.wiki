@@ -1,7 +1,5 @@
-Create New Application Based On Hyrax-Docker Image
-====================
-
 ### Install New Application Using Hyrax Image
+Develop content here...
 
 ### Maintaining Hyrax Image
 

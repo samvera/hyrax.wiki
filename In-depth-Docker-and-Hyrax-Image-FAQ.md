@@ -1,6 +1,4 @@
-# Development setup using the Dassie Docker test app
-
-Note that there is similar guidance in https://github.com/samvera/hyrax/blob/main/CONTAINERS.md#hyrax-engine-development and the two should probably be combined and deduplicated. It may be useful to consult both.
+# In depth Docker and Hyrax Image FAQ
 
 Prerequisites:
 * [What are the prerequisites?](#what-are-the-prerequisites)

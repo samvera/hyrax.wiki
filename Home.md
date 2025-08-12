@@ -1,14 +1,16 @@
 Welcome to the Hyrax wiki! This wiki gathers documentation as the community tries things and learns what works. It contains useful knowledge and history but please keep in mind that information here can age quickly. Refer to the [README.md](https://github.com/samvera/hyrax) for the best updated guidance we have to offer.
 
 # Installation
-* [[Environment Setup]]
-* [[Hyrax's Event Bus (Hyrax::Publisher)]]
-* [[Hyrax WG setup notes for a Mac]]
-* [[Using Resque with Hyrax]]
-* [[Using Sidekiq with Hyrax]] (*recommended*)
+* [[Run Hyrax Development Environment In A Container]]
+* [[Create New Application Based On Hyrax Docker Image]]
+* [[Install the Full Hyrax Stack and Dependencies]]
+* [[Setup Notes for a Mac]]
+* [[In-depth Docker and Hyrax Image FAQ]]
 
 # Configuration
 * [[Access Controls and Visibility]]
+* [[Using Resque with Hyrax]]
+* [[Using Sidekiq with Hyrax]] (*recommended*)
 * [[Add NewRelic to a Hyrax Application]]
 * [[Add test coverage to your Hyrax based app]]
 * [[Analytics workaround for non production environments]]
@@ -54,6 +56,7 @@ Welcome to the Hyrax wiki! This wiki gathers documentation as the community trie
 
 # Development Patterns Guide
 * [[Development Patterns]]
+* [[Hyrax's Event Bus (Hyrax::Publisher)]]
 * [[Presenters and Views Development Pattern]]
 * [[Publish Subscribe Development Pattern]]
 * [[Relationships Development Pattern]]

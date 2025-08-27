@@ -76,3 +76,145 @@ Hyrax::Workflow::PermissionGenerator.call(roles: Sipity::Role.all,
                                                      workflow: Sipity::Workflow.last,
                                                      agents: User.all)
 ```
+
+# How do I use the mediated deposit workflow that ships with Hyrax?
+
+Hyrax comes with a one step approval workflow. You can see the file in `config/workflows/mediated_deposit_workflow.json`.
+
+Make sure you’ve imported all of the files in the workflows directory:
+
+```
+rake hyrax:workflow:load
+```
+
+In order to use the mediated deposit workflow, you first need to create a new Admin Set and and assign it to use the workflow. You can do this either via the UI, or programatically.
+
+## Via the UI
+
+Make sure you have an admin user. Look at your `config/role_map.yml` file and ensure that the user you want to have admin privileges is defined under an admin section, like this:
+
+```
+  development:
+    archivist:
+      - archivist1@example.com
+    admin:
+      - admin@example.com
+```
+
+Now, if you log in via the admin user, you should see an menu called “Administration” in the top left corner. Under it, you should see a menu item on the left called “Administrative Sets.” Under that menu, you can create a new administrative set. Give it a name and description and click save. Now you can assign it a workflow under the “Workflow” tab that will appear. You will also need to give it participants under the participants tab.
+
+You will also need to use the `workflow --> roles` menu to add users as approvers for the workflow.
+
+## Programmatically
+
+Here is a console walk through of how to set up workflow programatically. This is a good idea if you have many workflows, or complex setup, that you need to re-create over and over again and don’t want to make a person do it manually.
+
+### Make a new AdminSet, tell it to use the `one_step_mediated_deposit` workflow
+
+```
+  a = AdminSet.new
+  a.title = ["Emory ETDs"]
+  a.save
+  Hyrax::AdminSetCreateService.call(admin_set: a, creating_user: User.first!)
+
+  # this will tell you what workflow was assigned. Probably the default.
+  a.active_workflow
+
+  # Get all the workflows available for this AdminSet's permission_template
+  available_workflows = a.permission_template.available_workflows
+
+  => #<ActiveRecord::Associations::CollectionProxy [#<Sipity::Workflow id: 1, name: "default", label: "Default workflow", description: "A single submission step, default workflow", created_at: "2017-04-25 18:21:41", updated_at: "2017-04-25 18:21:43", permission_template_id: 1, active: true, allows_access_grant: true>, #<Sipity::Workflow id: 2, name: "one_step_mediated_deposit", label: "One-step mediated deposit workflow", description: "A single-step workflow for mediated deposit in whi...", created_at: "2017-04-25 18:21:41", updated_at: "2017-04-25 18:21:43", permission_template_id: 1, active: nil, allows_access_grant: false>]>
+
+  mediated_workflow = a.permission_template.available_workflows.where(name: "one_step_mediated_deposit").first
+
+  Sipity::Workflow.activate!(permission_template: a.permission_template, workflow_id: mediated_workflow.id)
+
+  # Now calling #active_workflow should give you the mediated deposit workflow
+  a.active_workflow
+
+  => #<Sipity::Workflow id: 2, name: "one_step_mediated_deposit", label: "One-step mediated deposit workflow", description: "A single-step workflow for mediated deposit in whi...", created_at: "2017-04-25 18:21:41", updated_at: "2017-04-25 18:44:48", permission_template_id: 1, active: true, allows_access_grant: false>
+
+```
+
+The AdminSet will be visible on the “relationships” tab of the deposit form. If you only have one admin set, it will be set by default. In order for it to work, a non-admin user must deposit a work, and an admin user must approve it.
+
+### Add a user to a workflow
+
+```
+# First, you need a user
+u = ::User.find_or_create_by(email: approver_email)
+u.password = "123456"
+u.save
+
+# Then, you need to transform your User object into a Sipity::Agent
+approving_agent = u.to_sipity_agent
+
+workflow = a.active_workflow
+
+# Get the Sipity::Role for approving
+approval_role = Sipity::Role.find_by!(name: 'approving')
+
+# Grant this one user the approving role for the EmoryETDs AdminSet
+workflow.update_responsibilities(role: approval_role, agents: approving_agent)
+```
+>[!IMPORTANT]
+>Calling `#update_responsibilities` on a workflow will add any agents you pass in the agents parameter, but it will also REMOVE any agents who are not in the agents parameter.
+
+## How can an application set up workflow programmatically?
+
+One pattern being used successfully is to put your workflow setup into its own class (e.g., `lib/workflow_setup.rb`) and give it a method (e.g., `setup`) that will configure everything as expected. That way you can follow best practice and make sure you are writing tests for it. Then, put something like this in `db/seeds.rb`:
+
+```
+require 'workflow_setup'
+w = WorkflowSetup.new
+w.setup
+```
+
+Putting this code in `db/seeds.rb` means it will be called at the end of `bin/setup`, and you can call it anytime via `rake db:seed`
+
+# How do I assign reviewers for a deposited work (e.g. ETDs) without creating lots of AdminSets?
+
+Create a [Sipity::Method](https://github.com/samvera/hyrax/blob/b64ea8e0d20a60327c2e7a37a919d6daef8d9f00/app/models/sipity/method.rb) to assign a reviewer based on some property of the deposited work (e.g. reviewers based on the work’s department).
+
+Before getting into the specifics of how to do this, let’s do a quick overview of some key workflow concepts for this problem.
+
+## Quick Overview of Workflow
+
+For this particular issue, there are three primary concepts that you may want to reference:
+
+1. Permissions are assigned at two levels: 
+   * [Sipity::WorkflowResponsibility](https://github.com/samvera/hyrax/blob/b64ea8e0d20a60327c2e7a37a919d6daef8d9f00/app/models/sipity/workflow_responsibility.rb) - A person has permissions to all things using this workflow 
+   * [Sipity::EntitySpecificResponsibility](https://github.com/samvera/hyrax/blob/b64ea8e0d20a60327c2e7a37a919d6daef8d9f00/app/models/sipity/entity_specific_responsibility.rb) - A person has permissions to only the work/entity 
+2. [Sipity::Method](https://github.com/samvera/hyrax/blob/b64ea8e0d20a60327c2e7a37a919d6daef8d9f00/app/models/sipity/method.rb) - Something we `.call` when we take a `Sipity::Action`. 
+3. [Hyrax::Workflow::PermissionGenerator](https://github.com/samvera/hyrax/blob/b64ea8e0d20a60327c2e7a37a919d6daef8d9f00/app/models/sipity/method.rb) - Responsible for assigning permissions. **Note: This could be better named as Hyrax::Workflow::PermissionAssigner**.
+
+## How to Do This
+
+Referencing the default workflow's array of template workflows (`[default workflow][template_workflows]`), there is a method object that is called when a user deposits a work: One method object, [Hyrax::Workflow::GrantEditToDepositor](https://github.com/samvera/hyrax/blob/b64ea8e0d20a60327c2e7a37a919d6daef8d9f00/app/services/hyrax/workflow/grant_edit_to_depositor.rb), grants the user depositing rights for the deposit worked (eg. `Sipity::EntitySpecificResponsibility`).
+
+You’ll need to modify your workflow (an exercise left up to the reader) to include a method for the appropriate action. You may want to reference the [JSON workflow schema](https://github.com/samvera/hyrax/blob/b64ea8e0d20a60327c2e7a37a919d6daef8d9f00/app/services/hyrax/workflow/workflow_schema.rb#L57) for proper syntax.
+
+Then create (and test) your method object.
+
+```
+module Hyrax::Workflow::AssignReviewerByDepartment
+   def self.call(target:, **)
+     reviewer = find_reviewer_for(department: target.department)
+     # This assigns database permissions, but does not grant permissions on the Fedora object.
+     Hyrax::Workflow::PermissionGenerator.call(entity: target, agent: reviewer, role: 'Reviewer')
+     # Do you want to update the Fedora object? Then you'll need to make adjustments.
+   end
+
+   def self.find_reviewer_for(department:)
+     # You do the work
+   end
+end
+
+# Make sure to test that your method conforms to the Hyrax workflow method interface
+RSpec.describe Hyrax::Workflow::AssignReviewerByDepartment do
+  let(:workflow_method) { described_class }
+  it_behaves_like "a Hyrax workflow method"
+
+  # Don't forget to write specs for the business logic of this method
+end
+```

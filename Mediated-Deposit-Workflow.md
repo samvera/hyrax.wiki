@@ -218,3 +218,17 @@ RSpec.describe Hyrax::Workflow::AssignReviewerByDepartment do
   # Don't forget to write specs for the business logic of this method
 end
 ```
+# How to Update a State in the Rails Console
+
+Workflow state changes include more than just one simple change. When advancing the state manually, it is important to duplicate the logic which happens in the UI.
+
+```rb
+# Find a user with authority to do this, and the workflow action that you want to do.
+# This is the "approve" action for workflow_id 2
+user = User.first 
+action = Sipity::WorkflowAction.find(4)
+
+# Run the "approve" action to advance the state given a work's id
+subject = Hyrax::WorkflowActionInfo.new(Hyrax.query_service.find_by(id: id), user)
+Hyrax::Workflow::WorkflowActionService.run(subject: subject, action: action, comment: nil)
+```

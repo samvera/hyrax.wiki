@@ -1,6 +1,6 @@
 # Choosing a Valkyrie-compatible Storage Solution
 
-Currently, the community supports Postgres, Fedora 4 and Fedora 6 as Valkyrie-compatible storage solutions. Valkyrie is designed to work with other solutions, but the community has not tried them yet. If you are using Valkyrie with another storage solution, we'd love to hear about it!
+Currently, the Hyrax community supports Postgres, Fedora 4 and Fedora 6 as Valkyrie-compatible storage solutions. Valkyrie is designed to work with other solutions, but the community has not tried them yet. If you are using Valkyrie with another storage solution, we'd love to hear about it!
 
 Choosing a storage solution will depend on your local needs and goals. Adopters have chosen storage solutions based on response time, institutional expertise and other factors.
 
@@ -16,24 +16,27 @@ The Samvera Community runs three test instances of Hyrax for members to try:
 ## Postgres
 
 ### Freya
+Freya is the built-in migration adapter included in Hyrax 5.x. Freya performs a "lazy migration" in which works and files are migrated to Postgres as they are accessed by users. 
 
 ### Bulkrax
-
+[Bulkrax](https://github.com/samvera/bulkrax) is a bulk import and export tool used for Samvera software. Bulkrax enables migration of multiple files at once.
 
 ## Fedora 6
 
 ### Frigg
+Frigg is the built-in migration adapter included in Hyrax 5.x, which is currently under construction. Frigg performs a "lazy migration" in which works and files are migrated to Fedora 6 as they are accessed by users.
 
 ### Bulkrax
+[Bulkrax](https://github.com/samvera/bulkrax) is a bulk import and export tool used for Samvera software. Bulkrax enables migration of multiple files at once.
 
 
 # FAQ
 
-Where can I get help?
+Q: Where can I get help?
 
-The #hyrax channel in the Samvera Slack is a great place to ask questions. For Fedora-specific topics, try the #fcrepo channel. Also, consider joining the weekly Tech call. Many folks who have worked on Hyrax migrations regularly attend the call.
+A: The #hyrax channel in the Samvera Slack is a great place to ask questions. For Fedora-specific topics, try the #fcrepo channel. Also, consider joining the [weekly Tech Call](https://samvera.atlassian.net/wiki/spaces/samvera/pages/405211059/Notes+from+Tech+Meetings+and+Calls). Many folks who have worked on Hyrax migrations and Samvera Tech leadership regularly attend the call.
 
 
-Can I stay on ActiveFedora and still use Hyrax 5.x?
+Q: Can I stay on ActiveFedora and still use Hyrax 5.x?
 
-Several adopters have chosen to use ActiveFedora with Hyrax 5.x and experienced good results. Be aware that the community does plan to deprecate ActiveFedora in a near future release, so we do not recommend staying on ActiveFedora permanently. 
+A: Several adopters have chosen to use ActiveFedora with Hyrax 5.x and experienced good results. Be aware that the community does plan to deprecate ActiveFedora in a near future release, so we do not recommend staying on ActiveFedora permanently. 

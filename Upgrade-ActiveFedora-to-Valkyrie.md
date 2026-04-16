@@ -20,8 +20,8 @@ The Samvera Community runs three test instances of Hyrax for the public to try:
 
 ## Postgres
 
-### Freya
-Freya is the built-in migration adapter included in Hyrax 5.x. Freya performs a "lazy migration" in which works and files are migrated to Postgres as they are accessed by users. 
+### Freyja
+Freyja is the built-in migration adapter included in Hyrax 5.x. Freyja performs a "lazy migration" in which works and files are migrated to Postgres as they are accessed by users. Rob Kaufman gave a [presentation on Freyja at Samvera Connect 2023](https://docs.google.com/presentation/d/1PvM6-sKf72zE6KKtmhD0Cith-Ywxdrpx/edit?usp=sharing&ouid=106564771848082477814&rtpof=true&sd=true).
 
 ### Bulkrax
 [Bulkrax](https://github.com/samvera/bulkrax) is a bulk import and export tool used for Samvera software. Bulkrax enables migration of multiple files at once.
@@ -29,7 +29,7 @@ Freya is the built-in migration adapter included in Hyrax 5.x. Freya performs a 
 ## Fedora 6
 
 ### Frigg
-Frigg is the built-in migration adapter included in Hyrax 5.x, which is currently under construction. Frigg performs a "lazy migration" in which works and files are migrated to Fedora 6 as they are accessed by users.
+Frigg is the built-in migration adapter included in Hyrax 5.x, which is currently under construction. Frigg performs a "lazy migration" in which works and files are migrated to Fedora 6 as they are accessed by users. Rob Kaufman gave a [presentation on Frigg at Samvera Connect 2023](https://docs.google.com/presentation/d/1PvM6-sKf72zE6KKtmhD0Cith-Ywxdrpx/edit?usp=sharing&ouid=106564771848082477814&rtpof=true&sd=true).
 
 ### Bulkrax
 [Bulkrax](https://github.com/samvera/bulkrax) is a bulk import and export tool used for Samvera software. Bulkrax enables migration of multiple files at once.

@@ -4,7 +4,12 @@ Currently, the Hyrax community supports Postgres, Fedora 4 and Fedora 6 as Valky
 
 Choosing a storage solution will depend on your local needs and goals. Adopters have chosen storage solutions based on response time, institutional expertise and other factors.
 
-The Samvera Community runs three test instances of Hyrax for members to try:
+Hyrax has [three test environments](https://github.com/samvera/hyrax/wiki/Run-Hyrax-Development-Environment-In-A-Container) which can be run in Docker:
+* Fedora 4: Dassie
+* Fedora 6: Sirenia
+* Postgres: Koppie
+
+The Samvera Community runs three test instances of Hyrax for the public to try:
 * Fedora 4: https://dev.nurax.samvera.org
 * Fedora 6: https://f6.nurax.samvera.org
 * Postgres: https://pg.nurax.samvera.org

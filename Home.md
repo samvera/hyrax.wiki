@@ -48,6 +48,7 @@ Welcome to the Hyrax wiki! This wiki gathers documentation as the community trie
 * [[Upgrade Hyrax 2.x to Hyrax 3.x]]
 * [[Upgrade Hyrax 3.x to Hyrax 4]]
 * [[Upgrade Hyrax 4.x to Hyrax 5]]
+* [[Upgrade ActiveFedora to Valkyrie]]
 
 # Contributing to Hyrax
 * [[Hyrax Development Guide]]

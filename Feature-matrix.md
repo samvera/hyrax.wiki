@@ -1,1 +1,1 @@
-Moved to Hyrax Documentation Confluence site: https://samvera.atlassian.net/wiki/spaces/HD/pages/3297411091/Hyrax+Feature+Matrix
+Moved to Hyrax Documentation Confluence site: https://samvera.atlassian.net/wiki/spaces/hyraxdocs/pages/3282894871/A.3+Hyrax+Comparison+Guide
